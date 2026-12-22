@@ -1,0 +1,2540 @@
+[
+ {
+  "id": "fixed",
+  "name": "Fixed Prosthodontics",
+  "counts": {
+   "mcq": 382,
+   "tf": 300,
+   "card": 100,
+   "recall": 41,
+   "case": 11,
+   "tf1": 35,
+   "blank": 26
+  },
+  "lectures": [
+   {
+    "id": "T1",
+    "name": "Chapter 1: Terminology and classifications",
+    "kind": "theory",
+    "n": 115,
+    "learn": true
+   },
+   {
+    "id": "FM",
+    "name": "Chapter 2: Full metal crown",
+    "kind": "theory",
+    "n": 88,
+    "learn": true
+   },
+   {
+    "id": "MR",
+    "name": "Path of insertion & mechanical principles",
+    "kind": "theory",
+    "n": 248,
+    "learn": true
+   },
+   {
+    "id": "BE",
+    "name": "Biologic, durability & esthetic principles",
+    "kind": "theory",
+    "n": 112,
+    "learn": true
+   },
+   {
+    "id": "CP",
+    "name": "All-ceramic crown preparation",
+    "kind": "theory",
+    "n": 214,
+    "learn": true
+   },
+   {
+    "id": "TR",
+    "name": "Reduction of sound tooth structure and marginal integrity",
+    "kind": "theory",
+    "n": 118,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "removable",
+  "name": "Removable Prosthodontics",
+  "counts": {
+   "mcq": 461,
+   "tf": 376,
+   "card": 134,
+   "blank": 73,
+   "recall": 45,
+   "tf1": 73,
+   "case": 7
+  },
+  "lectures": [
+   {
+    "id": "Ch1",
+    "name": "Chapters 1–2: Introduction, terminology and steps of construction",
+    "kind": "theory",
+    "n": 91,
+    "learn": true
+   },
+   {
+    "id": "Ch2",
+    "name": "Chapter 3a: Extra-oral landmarks and maxillary intra-oral landmarks",
+    "kind": "theory",
+    "n": 105,
+    "learn": true
+   },
+   {
+    "id": "Ch3",
+    "name": "Chapter 3b: Mandibular landmarks and limiting structures",
+    "kind": "theory",
+    "n": 113,
+    "learn": true
+   },
+   {
+    "id": "Ch 4",
+    "name": "Chapter 4: Impression trays, Techniques, spacer, boxing",
+    "kind": "theory",
+    "n": 144,
+    "learn": true
+   },
+   {
+    "id": "Ch 5",
+    "name": "Chapter 5: Relief",
+    "kind": "theory",
+    "n": 53,
+    "learn": true
+   },
+   {
+    "id": "Ch 6",
+    "name": "Chapter 6: Post-dam",
+    "kind": "theory",
+    "n": 75,
+    "learn": true
+   },
+   {
+    "id": "Ch 7",
+    "name": "Chapter 7: Face-bow, Articulators",
+    "kind": "theory",
+    "n": 109,
+    "learn": true
+   },
+   {
+    "id": "Ch 8",
+    "name": "Chapter 8: Occlusion blocks",
+    "kind": "theory",
+    "n": 84,
+    "learn": true
+   },
+   {
+    "id": "MM",
+    "name": "Lectures 8 & 9: Mandibular movements",
+    "kind": "theory",
+    "n": 66,
+    "learn": true
+   },
+   {
+    "id": "JR",
+    "name": "Lecture 10: Jaw relationship",
+    "kind": "theory",
+    "n": 85,
+    "learn": true
+   },
+   {
+    "id": "ST",
+    "name": "Lecture 11: Selection of artificial teeth",
+    "kind": "theory",
+    "n": 101,
+    "learn": true
+   },
+   {
+    "id": "LP",
+    "name": "Lecture 13: Waxing up and laboratory procedures",
+    "kind": "theory",
+    "n": 90,
+    "learn": true
+   },
+   {
+    "id": "RP",
+    "name": "Lecture 15: Repair of complete denture",
+    "kind": "theory",
+    "n": 53,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "operative",
+  "name": "Operative Dentistry",
+  "counts": {
+   "mcq": 475,
+   "tf": 317,
+   "card": 97,
+   "blank": 46,
+   "recall": 24,
+   "tf1": 38,
+   "case": 5
+  },
+  "lectures": [
+   {
+    "id": "Ch1",
+    "name": "Chapter 1: Definition, scope and objectives of operative dentistry",
+    "kind": "theory",
+    "n": 90,
+    "learn": true
+   },
+   {
+    "id": "Ch2",
+    "name": "Chapter 2: Tooth notation, cavity classifications and nomenclature",
+    "kind": "theory",
+    "n": 162,
+    "learn": true
+   },
+   {
+    "id": "Ch 3",
+    "name": "Chapter 3: Caries: definition and origin, Caries: location and more",
+    "kind": "theory",
+    "n": 223,
+    "learn": true
+   },
+   {
+    "id": "Ch 4",
+    "name": "Chapter 4: Biologic fundamentals, Mechanical, esthetic, Black's steps",
+    "kind": "theory",
+    "n": 138,
+    "learn": true
+   },
+   {
+    "id": "Ch4b",
+    "name": "Chapter 4 (parts II–III): Black's six steps in detail",
+    "kind": "theory",
+    "n": 141,
+    "learn": true
+   },
+   {
+    "id": "Ch5",
+    "name": "Chapter 5: Instruments and instrumentation I & II",
+    "kind": "theory",
+    "n": 248,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "patho",
+  "name": "General Pathology",
+  "counts": {
+   "mcq": 320,
+   "tf": 220,
+   "card": 76,
+   "recall": 61,
+   "case": 16,
+   "pic": 19,
+   "blank": 137,
+   "tf1": 161
+  },
+  "lectures": [
+   {
+    "id": "TR",
+    "name": "Tissue renewal, regeneration and repair",
+    "kind": "theory",
+    "n": 198,
+    "learn": true
+   },
+   {
+    "id": "TB",
+    "name": "Granuloma and Tuberculosis",
+    "kind": "theory",
+    "n": 146,
+    "learn": true
+   },
+   {
+    "id": "CD",
+    "name": "Circulatory Disorders (1–34)",
+    "kind": "theory",
+    "n": 206,
+    "learn": true
+   },
+   {
+    "id": "CD2",
+    "name": "Circulatory disorders (35–62): embolism, edema, gangrene, DIC",
+    "kind": "theory",
+    "n": 265,
+    "learn": true
+   },
+   {
+    "id": "P-renew",
+    "name": "Tissue renewal (practical)",
+    "kind": "practical",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "P-gran",
+    "name": "Granulomas (practical)",
+    "kind": "practical",
+    "n": 38,
+    "learn": true
+   },
+   {
+    "id": "P-circ",
+    "name": "Circulatory disorders (practical)",
+    "kind": "practical",
+    "n": 90,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "physio",
+  "name": "General Physiology",
+  "counts": {
+   "mcq": 315,
+   "tf": 220,
+   "card": 66,
+   "case": 11,
+   "blank": 280,
+   "pic": 32,
+   "recall": 60,
+   "tf1": 14
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Introduction and properties of cardiac muscle",
+    "kind": "theory",
+    "n": 88,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Rhythmicity",
+    "kind": "theory",
+    "n": 89,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Cardiac output",
+    "kind": "theory",
+    "n": 80,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Blood Pressure",
+    "kind": "theory",
+    "n": 163,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Pituitary Gland",
+    "kind": "theory",
+    "n": 112,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Thyroid Gland",
+    "kind": "theory",
+    "n": 87,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Calcium homeostasis",
+    "kind": "theory",
+    "n": 123,
+    "learn": true
+   },
+   {
+    "id": "P-hs",
+    "name": "Heart sounds (practical)",
+    "kind": "practical",
+    "n": 40,
+    "learn": true
+   },
+   {
+    "id": "P-ecg",
+    "name": "ECG (practical)",
+    "kind": "practical",
+    "n": 59,
+    "learn": true
+   },
+   {
+    "id": "P-abp",
+    "name": "Blood pressure (practical)",
+    "kind": "practical",
+    "n": 34,
+    "learn": true
+   },
+   {
+    "id": "P-meas",
+    "name": "Measuring it (practical)",
+    "kind": "practical",
+    "n": 36,
+    "learn": true
+   },
+   {
+    "id": "P-pain",
+    "name": "Pain (practical)",
+    "kind": "practical",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "P-examd",
+    "name": "Model paper: Exam D (5 stations)",
+    "kind": "practical",
+    "n": 6,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "oralbio",
+  "name": "Oral Biology",
+  "counts": {
+   "mcq": 747,
+   "tf": 453,
+   "card": 116,
+   "pic": 96,
+   "tf1": 168,
+   "blank": 74,
+   "recall": 61,
+   "case": 7
+  },
+  "lectures": [
+   {
+    "id": "E1",
+    "name": "Embryology I: germ layers, branchial arches, neural crest",
+    "kind": "theory",
+    "n": 100,
+    "learn": true
+   },
+   {
+    "id": "E2",
+    "name": "Embryology II: face, palate, tongue and their anomalies",
+    "kind": "theory",
+    "n": 147,
+    "learn": true
+   },
+   {
+    "id": "E3",
+    "name": "Embryology III: development and growth of the mandible and maxilla",
+    "kind": "theory",
+    "n": 132,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Origins and dental lamina, Bud and cap stages and more",
+    "kind": "theory",
+    "n": 198,
+    "learn": true
+   },
+   {
+    "id": "TD2",
+    "name": "Tooth development II: root formation and clinical considerations",
+    "kind": "theory",
+    "n": 78,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Enamel properties, Rods and features",
+    "kind": "theory",
+    "n": 203,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Surface, amelogenesis, age",
+    "kind": "theory",
+    "n": 98,
+    "learn": true
+   },
+   {
+    "id": "DN1",
+    "name": "Dentin I: properties and structure",
+    "kind": "theory",
+    "n": 132,
+    "learn": true
+   },
+   {
+    "id": "DN2",
+    "name": "Dentin II: sensitivity, dentinogenesis and age changes",
+    "kind": "theory",
+    "n": 128,
+    "learn": true
+   },
+   {
+    "id": "T-dentin",
+    "name": "Dentin (textbook)",
+    "kind": "theory",
+    "n": 33,
+    "learn": true
+   },
+   {
+    "id": "PU",
+    "name": "Dental pulp",
+    "kind": "theory",
+    "n": 144,
+    "learn": true
+   },
+   {
+    "id": "T-pulp",
+    "name": "Pulp (textbook)",
+    "kind": "theory",
+    "n": 27,
+    "learn": true
+   },
+   {
+    "id": "CM",
+    "name": "Cementum",
+    "kind": "theory",
+    "n": 152,
+    "learn": true
+   },
+   {
+    "id": "T-cem",
+    "name": "Cementum (textbook)",
+    "kind": "theory",
+    "n": 27,
+    "learn": true
+   },
+   {
+    "id": "T-pdl",
+    "name": "Periodontal ligament (textbook)",
+    "kind": "theory",
+    "n": 27,
+    "learn": true
+   },
+   {
+    "id": "P-dev",
+    "name": "Tooth development slides",
+    "kind": "practical",
+    "n": 40,
+    "learn": true
+   },
+   {
+    "id": "P-enamel",
+    "name": "Enamel slides",
+    "kind": "practical",
+    "n": 11,
+    "learn": true
+   },
+   {
+    "id": "P-dentin",
+    "name": "Dentin slides (textbook)",
+    "kind": "practical",
+    "n": 24,
+    "learn": true
+   },
+   {
+    "id": "P-pulp",
+    "name": "Pulp slides (textbook)",
+    "kind": "practical",
+    "n": 6,
+    "learn": true
+   },
+   {
+    "id": "P-cem",
+    "name": "Cementum slides (textbook)",
+    "kind": "practical",
+    "n": 10,
+    "learn": true
+   },
+   {
+    "id": "P-pdl",
+    "name": "Periodontal ligament slides (textbook)",
+    "kind": "practical",
+    "n": 5,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "micro",
+  "name": "Microbiology",
+  "counts": {
+   "mcq": 733,
+   "card": 263,
+   "tf": 321,
+   "recall": 102,
+   "case": 20,
+   "pic": 135,
+   "blank": 52,
+   "tf1": 55
+  },
+  "lectures": [
+   {
+    "id": "I12",
+    "name": "Introduction to microbiology and oral microbiota (lectures 1 to 2)",
+    "kind": "theory",
+    "n": 144,
+    "learn": true
+   },
+   {
+    "id": "S34",
+    "name": "Bacterial structure, growth and pathogenicity (lectures 3 to 4)",
+    "kind": "theory",
+    "n": 158,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Bacterial genetics and antimicrobials",
+    "kind": "theory",
+    "n": 125,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Gram positive cocci and bacilli (summary)",
+    "kind": "theory",
+    "n": 136,
+    "learn": true
+   },
+   {
+    "id": "GP",
+    "name": "Gram positive cocci and rods (lectures 7 to 8)",
+    "kind": "theory",
+    "n": 214,
+    "learn": true
+   },
+   {
+    "id": "MY",
+    "name": "Mycology and oral candidiasis (lecture 9)",
+    "kind": "theory",
+    "n": 87,
+    "learn": true
+   },
+   {
+    "id": "VI",
+    "name": "General and systemic virology (lectures 10 to 11)",
+    "kind": "theory",
+    "n": 193,
+    "learn": true
+   },
+   {
+    "id": "VD",
+    "name": "Lab diagnosis of viral infections",
+    "kind": "theory",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "IM1",
+    "name": "Immunology 1: innate versus adaptive immunity",
+    "kind": "theory",
+    "n": 136,
+    "learn": true
+   },
+   {
+    "id": "IM2",
+    "name": "Immunology 2: cell-mediated and humoral immunity",
+    "kind": "theory",
+    "n": 127,
+    "learn": true
+   },
+   {
+    "id": "IM3",
+    "name": "Immunology 3: hypersensitivity and transplantation",
+    "kind": "theory",
+    "n": 110,
+    "learn": true
+   },
+   {
+    "id": "IM4",
+    "name": "Immunology 4: immunodeficiency and autoimmunity",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "P-safety",
+    "name": "Lab safety",
+    "kind": "practical",
+    "n": 31,
+    "learn": true
+   },
+   {
+    "id": "P-scope",
+    "name": "Microscopes and stains",
+    "kind": "practical",
+    "n": 19,
+    "learn": true
+   },
+   {
+    "id": "P-media",
+    "name": "Culture media",
+    "kind": "practical",
+    "n": 20,
+    "learn": true
+   },
+   {
+    "id": "P-biochem",
+    "name": "Biochemical tests and AST",
+    "kind": "practical",
+    "n": 11,
+    "learn": true
+   },
+   {
+    "id": "P-agab",
+    "name": "Antigen and antibody tests",
+    "kind": "practical",
+    "n": 11,
+    "learn": true
+   },
+   {
+    "id": "P-steril",
+    "name": "Sterilization and disinfection",
+    "kind": "practical",
+    "n": 20,
+    "learn": true
+   },
+   {
+    "id": "P-viral",
+    "name": "Viral diagnosis",
+    "kind": "practical",
+    "n": 5,
+    "learn": true
+   },
+   {
+    "id": "P-myco",
+    "name": "Mycobacteria",
+    "kind": "practical",
+    "n": 7,
+    "learn": true
+   },
+   {
+    "id": "P-spiro",
+    "name": "Spirochaetes",
+    "kind": "practical",
+    "n": 11,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "anat",
+  "name": "Head and Neck Anatomy",
+  "counts": {
+   "mcq": 241,
+   "tf": 154,
+   "blank": 42,
+   "card": 34,
+   "recall": 44,
+   "pic": 13,
+   "tf1": 24,
+   "case": 7
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Scalp and face",
+    "kind": "theory",
+    "n": 72,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Parotid gland",
+    "kind": "theory",
+    "n": 57,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Muscles of mastication and infratemporal fossa",
+    "kind": "theory",
+    "n": 38,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Mandibular nerve",
+    "kind": "theory",
+    "n": 48,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Maxillary nerve and sphenopalatine ganglion",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Maxillary artery and pterygoid plexus",
+    "kind": "theory",
+    "n": 40,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Temporomandibular joint",
+    "kind": "theory",
+    "n": 37,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Neck triangles and submandibular region",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Lecture 9: Oral cavity, palate and tongue",
+    "kind": "theory",
+    "n": 59,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Lecture 10: Cheek, pharynx, nose and paranasal sinuses",
+    "kind": "theory",
+    "n": 45,
+    "learn": true
+   },
+   {
+    "id": "L11",
+    "name": "Lecture 11: External carotid, dural folds and cavernous sinus",
+    "kind": "theory",
+    "n": 31,
+    "learn": true
+   },
+   {
+    "id": "P-prac",
+    "name": "Practical: muscles and foramina",
+    "kind": "theory",
+    "n": 28,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "apharm",
+  "name": "Applied Pharmacology",
+  "counts": {
+   "mcq": 77,
+   "tf": 45,
+   "blank": 20,
+   "card": 13,
+   "tf1": 7,
+   "recall": 10,
+   "case": 5
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Chapter 1: Introduction to antibacterial chemotherapy",
+    "kind": "theory",
+    "n": 71,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Chapter 1 (cont.): Beta-lactams: penicillins, cephalosporins, monobactams, carbapenems",
+    "kind": "theory",
+    "n": 61,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Antibiotics in dentistry: drug of choice mind map",
+    "kind": "theory",
+    "n": 45,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "bichem",
+  "name": "Biochemistry",
+  "counts": {
+   "mcq": 279,
+   "tf": 134,
+   "blank": 55,
+   "card": 52,
+   "tf1": 60,
+   "recall": 32,
+   "case": 6
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Carbohydrate metabolism I: digestion, absorption and pathways",
+    "kind": "theory",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Glycogen metabolism",
+    "kind": "theory",
+    "n": 59,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: CHO metabolism: glycogenolysis control, storage diseases and glycolysis",
+    "kind": "theory",
+    "n": 71,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Regulation of glycolysis and metabolism of pyruvate",
+    "kind": "theory",
+    "n": 46,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Citric acid cycle, gluconeogenesis and pentose phosphate pathway",
+    "kind": "theory",
+    "n": 82,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Blood glucose and diabetes mellitus",
+    "kind": "theory",
+    "n": 62,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Lipid metabolism I: digestion, lipoproteins and β-oxidation",
+    "kind": "theory",
+    "n": 61,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Lipid metabolism II: fatty acid synthesis, ketone bodies, cholesterol and fatty liver",
+    "kind": "theory",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Lecture 9: Protein metabolism",
+    "kind": "theory",
+    "n": 93,
+    "learn": true
+   },
+   {
+    "id": "P-urine",
+    "name": "Practical 1: Urine report (physical examination)",
+    "kind": "theory",
+    "n": 13,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "biol",
+  "name": "Cell Biology and Genetics",
+  "counts": {
+   "mcq": 557,
+   "tf": 317,
+   "tf1": 141,
+   "blank": 147,
+   "card": 117,
+   "recall": 74,
+   "pic": 67,
+   "case": 17
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Introduction and cell theory",
+    "kind": "theory",
+    "n": 40,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Prokaryotes, eukaryotes and the size of cells",
+    "kind": "theory",
+    "n": 76,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Shape, number and life span of cells; protoplasm and biological molecules",
+    "kind": "theory",
+    "n": 107,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: The plasma membrane",
+    "kind": "theory",
+    "n": 66,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Membrane proteins and transport across the plasma membrane",
+    "kind": "theory",
+    "n": 70,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Endoplasmic reticulum, ribosomes and Golgi complex",
+    "kind": "theory",
+    "n": 109,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Mitochondria, lysosomes and peroxisomes",
+    "kind": "theory",
+    "n": 112,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Vacuoles, centriole, cilia and flagella, the cytoskeleton",
+    "kind": "theory",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Lecture 9: The nucleus",
+    "kind": "theory",
+    "n": 56,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Lecture 10: The cell cycle",
+    "kind": "theory",
+    "n": 111,
+    "learn": true
+   },
+   {
+    "id": "L11",
+    "name": "Lecture 11: DNA, RNA and protein synthesis",
+    "kind": "theory",
+    "n": 114,
+    "learn": true
+   },
+   {
+    "id": "P-tech",
+    "name": "Practical: Methods for studying cells and permanent sections",
+    "kind": "practical",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "P-micro",
+    "name": "Practical: Types of microscopes",
+    "kind": "practical",
+    "n": 73,
+    "learn": true
+   },
+   {
+    "id": "P-incl",
+    "name": "Practical: General structure of the cell, membrane modifications and cell inclusions",
+    "kind": "practical",
+    "n": 63,
+    "learn": true
+   },
+   {
+    "id": "P-org",
+    "name": "Practical: Micrographs of cell organelles and the nucleus",
+    "kind": "practical",
+    "n": 54,
+    "learn": true
+   },
+   {
+    "id": "P-epi",
+    "name": "Practical: Epithelial cells",
+    "kind": "practical",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "P-blood",
+    "name": "Practical: Blood cells",
+    "kind": "practical",
+    "n": 43,
+    "learn": true
+   },
+   {
+    "id": "P-cartbone",
+    "name": "Practical: Cartilage and bone cells",
+    "kind": "practical",
+    "n": 48,
+    "learn": true
+   },
+   {
+    "id": "P-muscle",
+    "name": "Practical: Muscle cells",
+    "kind": "practical",
+    "n": 33,
+    "learn": true
+   },
+   {
+    "id": "P-nerve",
+    "name": "Practical: Nerve cells",
+    "kind": "practical",
+    "n": 53,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "dmat",
+  "name": "Dental Biomaterials",
+  "counts": {
+   "mcq": 1849,
+   "tf": 490,
+   "pic": 109,
+   "blank": 262,
+   "card": 198,
+   "recall": 261,
+   "case": 33,
+   "tf1": 238
+  },
+  "lectures": [
+   {
+    "id": "A1",
+    "name": "Introduction to dental materials",
+    "kind": "theory",
+    "n": 33,
+    "learn": true
+   },
+   {
+    "id": "A2",
+    "name": "Structure of matter",
+    "kind": "theory",
+    "n": 144,
+    "learn": true
+   },
+   {
+    "id": "A3",
+    "name": "Physical properties",
+    "kind": "theory",
+    "n": 179,
+    "learn": true
+   },
+   {
+    "id": "A4",
+    "name": "Mechanical properties I: stress, strain and the stress–strain curve",
+    "kind": "theory",
+    "n": 198,
+    "learn": true
+   },
+   {
+    "id": "A5",
+    "name": "Mechanical properties II: other tests, hardness and time-dependent properties",
+    "kind": "theory",
+    "n": 169,
+    "learn": true
+   },
+   {
+    "id": "A6",
+    "name": "Polymers",
+    "kind": "theory",
+    "n": 145,
+    "learn": true
+   },
+   {
+    "id": "A7",
+    "name": "Surface phenomena and adhesion",
+    "kind": "theory",
+    "n": 126,
+    "learn": true
+   },
+   {
+    "id": "A8",
+    "name": "Metallurgy",
+    "kind": "theory",
+    "n": 156,
+    "learn": true
+   },
+   {
+    "id": "A9",
+    "name": "Tarnish and corrosion",
+    "kind": "theory",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "P-A-ospe",
+    "name": "Practical: OSPE stations (Dental Biomaterials I)",
+    "kind": "practical",
+    "n": 177,
+    "learn": true
+   },
+   {
+    "id": "B1",
+    "name": "Impression materials",
+    "kind": "theory",
+    "n": 239,
+    "learn": true
+   },
+   {
+    "id": "P-B-gyp",
+    "name": "Gypsum products (Model & die materials)",
+    "kind": "practical",
+    "n": 100,
+    "learn": true
+   },
+   {
+    "id": "B2",
+    "name": "Dental casting gold alloys",
+    "kind": "theory",
+    "n": 95,
+    "learn": true
+   },
+   {
+    "id": "B3",
+    "name": "Base metal casting alloys",
+    "kind": "theory",
+    "n": 70,
+    "learn": true
+   },
+   {
+    "id": "B4",
+    "name": "Titanium alloys",
+    "kind": "theory",
+    "n": 47,
+    "learn": true
+   },
+   {
+    "id": "P-B-inv",
+    "name": "Practical: Investment materials",
+    "kind": "practical",
+    "n": 85,
+    "learn": true
+   },
+   {
+    "id": "B5",
+    "name": "Wrought metals",
+    "kind": "theory",
+    "n": 54,
+    "learn": true
+   },
+   {
+    "id": "P-B-cast",
+    "name": "Practical: Casting technology",
+    "kind": "practical",
+    "n": 108,
+    "learn": true
+   },
+   {
+    "id": "P-B-den",
+    "name": "Practical: Non-metallic denture base materials",
+    "kind": "practical",
+    "n": 136,
+    "learn": true
+   },
+   {
+    "id": "B6",
+    "name": "Dental cements",
+    "kind": "theory",
+    "n": 236,
+    "learn": true
+   },
+   {
+    "id": "B7",
+    "name": "Composite resin",
+    "kind": "theory",
+    "n": 196,
+    "learn": true
+   },
+   {
+    "id": "B8",
+    "name": "Dental amalgam part 1: composition, classification, manufacture",
+    "kind": "theory",
+    "n": 133,
+    "learn": true
+   },
+   {
+    "id": "B9",
+    "name": "Dental amalgam part 2: properties",
+    "kind": "theory",
+    "n": 92,
+    "learn": true
+   },
+   {
+    "id": "B10",
+    "name": "Dental amalgam part 3: manipulation",
+    "kind": "theory",
+    "n": 72,
+    "learn": true
+   },
+   {
+    "id": "B11",
+    "name": "Dental ceramics",
+    "kind": "theory",
+    "n": 128,
+    "learn": true
+   },
+   {
+    "id": "P-B-ospe",
+    "name": "OSPE spotters (practical exam)",
+    "kind": "practical",
+    "n": 241,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "ganat",
+  "name": "General Anatomy",
+  "counts": {
+   "mcq": 396,
+   "tf": 170,
+   "tf1": 36,
+   "blank": 69,
+   "card": 44,
+   "recall": 41,
+   "pic": 8,
+   "case": 9
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Anatomical terminology",
+    "kind": "theory",
+    "n": 70,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Axial skeleton",
+    "kind": "theory",
+    "n": 115,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Appendicular skeleton (upper and lower limb bones)",
+    "kind": "theory",
+    "n": 55,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Muscular system",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Joints",
+    "kind": "theory",
+    "n": 51,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Cardiovascular system",
+    "kind": "theory",
+    "n": 108,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Respiratory system",
+    "kind": "theory",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Digestive system",
+    "kind": "theory",
+    "n": 83,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Lecture 9: Urinary and genital systems",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Lecture 10: Endocrine system",
+    "kind": "theory",
+    "n": 49,
+    "learn": true
+   },
+   {
+    "id": "L11",
+    "name": "Lecture 11: Nervous system",
+    "kind": "theory",
+    "n": 61,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "gchem",
+  "name": "General Chemistry",
+  "counts": {
+   "mcq": 314,
+   "tf": 72,
+   "tf1": 74,
+   "blank": 52,
+   "card": 29,
+   "recall": 19,
+   "case": 10
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Theories of chemical bonding",
+    "kind": "theory",
+    "n": 90,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Types of chemical bonds",
+    "kind": "theory",
+    "n": 59,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Acrylic resin (PMMA) and polymerization",
+    "kind": "theory",
+    "n": 44,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Redox reactions, antioxidants and galvanic corrosion",
+    "kind": "theory",
+    "n": 70,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Oxygen meter, glass electrode and Gibbs phase rule",
+    "kind": "theory",
+    "n": 61,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: The nucleus and nuclear medicine",
+    "kind": "theory",
+    "n": 82,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Electromagnetic radiation",
+    "kind": "theory",
+    "n": 56,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Lasers, solutions and nanomaterials",
+    "kind": "theory",
+    "n": 58,
+    "learn": true
+   },
+   {
+    "id": "P-lab",
+    "name": "Practical: General and physical chemistry experiments",
+    "kind": "practical",
+    "n": 50,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "gmed",
+  "name": "General Medicine",
+  "counts": {
+   "mcq": 315,
+   "tf": 107,
+   "blank": 37,
+   "card": 39,
+   "recall": 32,
+   "tf1": 14,
+   "case": 5
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Chapter 1: GIT (dysphagia, GI bleeding, peptic ulcer)",
+    "kind": "theory",
+    "n": 119,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Chapter 2 (part 1): Respiratory symptoms, acute infections and COPD",
+    "kind": "theory",
+    "n": 103,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Chapter 2 (part 2): Bronchial asthma",
+    "kind": "theory",
+    "n": 70,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Chapter 2 (part 3): Pulmonary tuberculosis",
+    "kind": "theory",
+    "n": 59,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Chapter 3 (part 1): Anatomy of the heart and conduction",
+    "kind": "theory",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Chapter 3 (part 2): Acute coronary syndrome and the dental patient",
+    "kind": "theory",
+    "n": 76,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Chapter 3 (part 3): Heart failure",
+    "kind": "theory",
+    "n": 55,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "gphys1",
+  "name": "General Physiology (Year 1)",
+  "counts": {
+   "mcq": 298,
+   "tf": 93,
+   "blank": 50,
+   "card": 41,
+   "recall": 27,
+   "case": 11,
+   "tf1": 15,
+   "pic": 9
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Blood and plasma",
+    "kind": "theory",
+    "n": 113,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Blood groups",
+    "kind": "theory",
+    "n": 83,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Anemia",
+    "kind": "theory",
+    "n": 63,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Hemostasis",
+    "kind": "theory",
+    "n": 77,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Anticoagulants and bleeding disorders",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Nerve",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Autonomic nervous system",
+    "kind": "theory",
+    "n": 78,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "gsurg",
+  "name": "General Surgery",
+  "counts": {
+   "mcq": 350,
+   "tf": 60,
+   "blank": 39,
+   "card": 23,
+   "recall": 37,
+   "tf1": 7,
+   "case": 7,
+   "pic": 2
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Thyroid gland & triangles of the neck",
+    "kind": "theory",
+    "n": 87,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Surgical oncology",
+    "kind": "theory",
+    "n": 122,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Salivary glands",
+    "kind": "theory",
+    "n": 145,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Chapter 4: The tongue",
+    "kind": "theory",
+    "n": 88,
+    "learn": true
+   },
+   {
+    "id": "P-wound",
+    "name": "Practical: Wounds, sutures & complications",
+    "kind": "theory",
+    "n": 83,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "hdent",
+  "name": "Human Dentition",
+  "counts": {
+   "mcq": 639,
+   "tf": 287,
+   "card": 80,
+   "tf1": 140,
+   "blank": 107,
+   "recall": 50,
+   "case": 14,
+   "pic": 30
+  },
+  "lectures": [
+   {
+    "id": "A1",
+    "name": "Introduction 1: Arches, classes of teeth, dentitions and numbering systems",
+    "kind": "theory",
+    "n": 94,
+    "learn": true
+   },
+   {
+    "id": "A2",
+    "name": "Introduction 2: Tooth anatomy, functions, surfaces and angles",
+    "kind": "theory",
+    "n": 100,
+    "learn": true
+   },
+   {
+    "id": "A3",
+    "name": "Introduction 3: Anatomical landmarks of the crown (elevations and depressions)",
+    "kind": "theory",
+    "n": 112,
+    "learn": true
+   },
+   {
+    "id": "A4",
+    "name": "Introduction 4: Life history of the teeth and chronology",
+    "kind": "theory",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "A5",
+    "name": "Incisors: class traits (all four incisors)",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "A6",
+    "name": "Maxillary central and lateral incisors",
+    "kind": "theory",
+    "n": 63,
+    "learn": true
+   },
+   {
+    "id": "A7",
+    "name": "Mandibular central and lateral incisors",
+    "kind": "theory",
+    "n": 44,
+    "learn": true
+   },
+   {
+    "id": "A8",
+    "name": "Maxillary and mandibular canines",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "A9",
+    "name": "Maxillary first and second premolars",
+    "kind": "theory",
+    "n": 61,
+    "learn": true
+   },
+   {
+    "id": "P-A-id",
+    "name": "Practical: identifying natural anterior teeth and maxillary premolars",
+    "kind": "theory",
+    "n": 12,
+    "learn": true
+   },
+   {
+    "id": "B1",
+    "name": "Lecture 1: Mandibular first premolar",
+    "kind": "theory",
+    "n": 76,
+    "learn": true
+   },
+   {
+    "id": "B2",
+    "name": "Lecture 2: Mandibular second premolar",
+    "kind": "theory",
+    "n": 66,
+    "learn": true
+   },
+   {
+    "id": "B3",
+    "name": "Lecture 3: Maxillary first molar",
+    "kind": "theory",
+    "n": 73,
+    "learn": true
+   },
+   {
+    "id": "B4",
+    "name": "Lecture 4: Maxillary second and third molars",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "B5",
+    "name": "Lecture 5: Mandibular first molar",
+    "kind": "theory",
+    "n": 55,
+    "learn": true
+   },
+   {
+    "id": "B6",
+    "name": "Lecture 6: Mandibular second and third molars",
+    "kind": "theory",
+    "n": 50,
+    "learn": true
+   },
+   {
+    "id": "B7",
+    "name": "Lecture 7: Deciduous teeth, general features and anterior teeth",
+    "kind": "theory",
+    "n": 57,
+    "learn": true
+   },
+   {
+    "id": "B8",
+    "name": "Lecture 8: Deciduous posterior teeth",
+    "kind": "theory",
+    "n": 48,
+    "learn": true
+   },
+   {
+    "id": "B9",
+    "name": "Lecture 9: The mandible at different ages",
+    "kind": "theory",
+    "n": 43,
+    "learn": true
+   },
+   {
+    "id": "B10",
+    "name": "Lecture 10: Physiologic form of the teeth and the periodontium",
+    "kind": "theory",
+    "n": 57,
+    "learn": true
+   },
+   {
+    "id": "B11",
+    "name": "Lecture 11: Development of the dental arches and compensating curves",
+    "kind": "theory",
+    "n": 46,
+    "learn": true
+   },
+   {
+    "id": "B12",
+    "name": "Lecture 12: Occlusion",
+    "kind": "theory",
+    "n": 31,
+    "learn": true
+   },
+   {
+    "id": "P-B1",
+    "name": "Practical: drawing, labelling and carving (OSPE)",
+    "kind": "practical",
+    "n": 23,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "hist",
+  "name": "General Histology",
+  "counts": {
+   "mcq": 271,
+   "tf": 99,
+   "card": 41,
+   "recall": 34,
+   "blank": 41,
+   "tf1": 5,
+   "case": 8,
+   "pic": 38
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Cytology – cell membrane and membranous organelles",
+    "kind": "theory",
+    "n": 90,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Cytology – non membranous organelles and the nucleus",
+    "kind": "theory",
+    "n": 60,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Epithelium",
+    "kind": "theory",
+    "n": 57,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Connective tissue 1 – CT proper",
+    "kind": "theory",
+    "n": 77,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Connective tissue 2 – cartilage and bone",
+    "kind": "theory",
+    "n": 75,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Blood",
+    "kind": "theory",
+    "n": 91,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Muscular tissue",
+    "kind": "theory",
+    "n": 49,
+    "learn": true
+   },
+   {
+    "id": "P-spot",
+    "name": "Practical: histology section spotters",
+    "kind": "practical",
+    "n": 38,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "infec",
+  "name": "Infection Control",
+  "counts": {
+   "mcq": 73,
+   "tf": 58,
+   "card": 18,
+   "recall": 17,
+   "blank": 17,
+   "case": 3,
+   "tf1": 1
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Hand hygiene",
+    "kind": "theory",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Personal Protective Equipment",
+    "kind": "theory",
+    "n": 106,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "opath",
+  "name": "Oral and Maxillofacial Pathology",
+  "counts": {
+   "mcq": 592,
+   "tf": 288,
+   "tf1": 61,
+   "card": 107,
+   "recall": 104,
+   "pic": 300,
+   "blank": 121,
+   "case": 56
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Dental caries",
+    "kind": "theory",
+    "n": 89,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Pathology of dental caries",
+    "kind": "theory",
+    "n": 49,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Pulp inflammation (Part I: significance of pulp anatomy, causes of pulpal irritation)",
+    "kind": "theory",
+    "n": 62,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Classification of pulp diseases (Part II)",
+    "kind": "theory",
+    "n": 117,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Dental periapical diseases",
+    "kind": "theory",
+    "n": 107,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Spread of dental infection",
+    "kind": "theory",
+    "n": 99,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Cysts I",
+    "kind": "theory",
+    "n": 120,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Cysts II",
+    "kind": "theory",
+    "n": 93,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Lecture 9: Odontogenic tumours I (epithelial and malignant)",
+    "kind": "theory",
+    "n": 143,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Lecture 10: Odontogenic tumours II (mesenchymal and mixed)",
+    "kind": "theory",
+    "n": 91,
+    "learn": true
+   },
+   {
+    "id": "L11",
+    "name": "Lecture 11: Developmental anomalies of the teeth",
+    "kind": "theory",
+    "n": 175,
+    "learn": true
+   },
+   {
+    "id": "P-endo",
+    "name": "Practical 1: Caries, pulp, periapical lesions and osteomyelitis",
+    "kind": "practical",
+    "n": 132,
+    "learn": true
+   },
+   {
+    "id": "P-bone",
+    "name": "Practical 2: Bone diseases and reactive lesions",
+    "kind": "practical",
+    "n": 101,
+    "learn": true
+   },
+   {
+    "id": "P-cysts",
+    "name": "Practical 3: Cysts and odontogenic tumours",
+    "kind": "practical",
+    "n": 181,
+    "learn": true
+   },
+   {
+    "id": "P-cases",
+    "name": "Practical 4: Clinical case reports",
+    "kind": "practical",
+    "n": 70,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "orad",
+  "name": "Oral and Maxillofacial Radiology",
+  "counts": {
+   "mcq": 348,
+   "tf": 171,
+   "blank": 57,
+   "card": 59,
+   "tf1": 42,
+   "recall": 25,
+   "case": 8
+  },
+  "lectures": [
+   {
+    "id": "R1",
+    "name": "Radiation physics: the nature and production of X-rays, the X-ray tube",
+    "kind": "theory",
+    "n": 86,
+    "learn": true
+   },
+   {
+    "id": "R2",
+    "name": "The X-ray beam: kVp, mA, time, filtration, collimation, inverse square law; interaction with matter",
+    "kind": "theory",
+    "n": 80,
+    "learn": true
+   },
+   {
+    "id": "R3",
+    "name": "Radiation biology: direct and indirect effects, deterministic and stochastic effects, tissue sensitivity",
+    "kind": "theory",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "R4",
+    "name": "Radiation protection and dosimetry: units, ALARA, protecting patient, operator and public",
+    "kind": "theory",
+    "n": 71,
+    "learn": true
+   },
+   {
+    "id": "R5",
+    "name": "Image receptors: X-ray film, intensifying screens and digital receptors (CCD, CMOS, PSP)",
+    "kind": "theory",
+    "n": 77,
+    "learn": true
+   },
+   {
+    "id": "R6",
+    "name": "Film processing and the darkroom; processing and handling errors",
+    "kind": "theory",
+    "n": 61,
+    "learn": true
+   },
+   {
+    "id": "R7",
+    "name": "Image quality and projection geometry: density, contrast, sharpness, magnification, distortion",
+    "kind": "theory",
+    "n": 58,
+    "learn": true
+   },
+   {
+    "id": "R8",
+    "name": "Intraoral techniques: paralleling and bisecting-angle periapicals, bitewing, occlusal; technique errors",
+    "kind": "theory",
+    "n": 62,
+    "learn": true
+   },
+   {
+    "id": "R9",
+    "name": "Normal radiographic anatomy of the teeth, maxilla and mandible",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "R10",
+    "name": "Principles of interpretation: caries, periodontal disease, periapical lesions; object localisation",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "pharm",
+  "name": "Pharmacology",
+  "counts": {
+   "mcq": 371,
+   "tf": 177,
+   "blank": 66,
+   "card": 62,
+   "recall": 35,
+   "tf1": 30,
+   "case": 11
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "General pharmacology 1: Drug sources, dosage forms and routes of administration",
+    "kind": "theory",
+    "n": 68,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "General pharmacology 2: Absorption, bioavailability and distribution",
+    "kind": "theory",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "General pharmacology 3: Metabolism, excretion and kinetic parameters",
+    "kind": "theory",
+    "n": 73,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "General pharmacology 4: Pharmacodynamics: receptors, dose and response, antagonism",
+    "kind": "theory",
+    "n": 73,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "General pharmacology 5: Adverse drug reactions, drug interactions and factors modifying drug action",
+    "kind": "theory",
+    "n": 77,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Autonomic drugs 1: Cholinergic agonists, anticholinesterases and antimuscarinics",
+    "kind": "theory",
+    "n": 72,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Autonomic drugs 2: Sympathomimetics, alpha blockers and beta blockers",
+    "kind": "theory",
+    "n": 77,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Autacoids: Histamine and antihistamines, prostaglandins, serotonin",
+    "kind": "theory",
+    "n": 80,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Cardiovascular and blood drugs: antihypertensives, antianginals, anticoagulants and haemostatics",
+    "kind": "theory",
+    "n": 80,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Central nervous system drugs: sedative-hypnotics, antiepileptics, opioid analgesics",
+    "kind": "theory",
+    "n": 85,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "phys",
+  "name": "Physics",
+  "counts": {
+   "mcq": 364,
+   "tf": 78,
+   "card": 44,
+   "blank": 65,
+   "recall": 20,
+   "tf1": 54,
+   "case": 9
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Chapter 1: Physics and measurements",
+    "kind": "theory",
+    "n": 83,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Chapter 2: Solids and elasticity",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Chapter 3 Part I: Density and pressure",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Chapter 3 Part II: Archimedes' principle and buoyancy",
+    "kind": "theory",
+    "n": 56,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Chapter 3 Part III: Fluid flow, viscosity and surface tension",
+    "kind": "theory",
+    "n": 72,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Chapter 4 Part I: Temperature and thermal expansion",
+    "kind": "theory",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Chapter 4 Part II: Heat, specific heat and latent heat",
+    "kind": "theory",
+    "n": 58,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Chapter 4 Part III: Heat transfer, first law and metabolism",
+    "kind": "theory",
+    "n": 72,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Chapter 5: Waves and sound",
+    "kind": "theory",
+    "n": 57,
+    "learn": true
+   },
+   {
+    "id": "P-lab",
+    "name": "Practical: the PHYS 101 experiments",
+    "kind": "theory",
+    "n": 35,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "uarab",
+  "name": "Arabic Language",
+  "counts": {
+   "mcq": 486,
+   "tf": 190,
+   "tf1": 71,
+   "card": 83,
+   "case": 16
+  },
+  "lectures": [
+   {
+    "id": "A1",
+    "name": "المحاضرة ١: الكتابتان الوظيفية والإبداعية",
+    "kind": "theory",
+    "n": 100,
+    "learn": true
+   },
+   {
+    "id": "A2",
+    "name": "المحاضرة ٢: تصنيف الكتب في المكتبات، وكتابة البحث الصفي، وتمهيد عن الإعراب والبناء",
+    "kind": "theory",
+    "n": 107,
+    "learn": true
+   },
+   {
+    "id": "A3",
+    "name": "المحاضرة ٣: قواعد النطق والكتابة",
+    "kind": "theory",
+    "n": 119,
+    "learn": true
+   },
+   {
+    "id": "A4",
+    "name": "المحاضرة ٤: أبيات الحكمة، والمرفوعات",
+    "kind": "theory",
+    "n": 124,
+    "learn": true
+   },
+   {
+    "id": "A5",
+    "name": "المحاضرة ٥: كتابة الأعداد، والضبط الإعرابي، وعلامات الترقيم",
+    "kind": "theory",
+    "n": 82,
+    "learn": true
+   },
+   {
+    "id": "A6",
+    "name": "المحاضرة ٦: المنصوبات",
+    "kind": "theory",
+    "n": 110,
+    "learn": true
+   },
+   {
+    "id": "A7",
+    "name": "المحاضرة ٧: المجرورات",
+    "kind": "theory",
+    "n": 52,
+    "learn": true
+   },
+   {
+    "id": "A8",
+    "name": "المحاضرة ٨: المضارع المجزوم",
+    "kind": "theory",
+    "n": 35,
+    "learn": true
+   },
+   {
+    "id": "M1",
+    "name": "مقال: ثقافة الحوار",
+    "kind": "theory",
+    "n": 70,
+    "learn": true
+   },
+   {
+    "id": "M2",
+    "name": "مقال: الذكاء الاصطناعي",
+    "kind": "theory",
+    "n": 47,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "ucomp",
+  "name": "Computer Science Skills",
+  "counts": {
+   "mcq": 207,
+   "tf": 90,
+   "card": 40,
+   "blank": 32,
+   "recall": 26,
+   "tf1": 91,
+   "case": 4,
+   "pic": 1
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Lecture 1: Distance Learning & Virtual Classrooms",
+    "kind": "theory",
+    "n": 59,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Lecture 2: Fundamentals of IT",
+    "kind": "theory",
+    "n": 94,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Lecture 3: Fundamentals of Operating Systems (Windows 10)",
+    "kind": "theory",
+    "n": 101,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Lecture 4: Word Processing (Microsoft Word 2016)",
+    "kind": "theory",
+    "n": 124,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Lecture 5: Spreadsheets (Excel)",
+    "kind": "theory",
+    "n": 17,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Lecture 6: Presentations (PowerPoint)",
+    "kind": "theory",
+    "n": 51,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Lecture 7: Web Search",
+    "kind": "theory",
+    "n": 19,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Lecture 8: Databases (Access)",
+    "kind": "theory",
+    "n": 26,
+    "learn": true
+   }
+  ]
+ },
+ {
+  "id": "uengl",
+  "name": "English Language Skills",
+  "counts": {
+   "mcq": 355,
+   "tf": 148,
+   "blank": 107,
+   "tf1": 48,
+   "card": 31,
+   "recall": 24,
+   "case": 3
+  },
+  "lectures": [
+   {
+    "id": "U1",
+    "name": "Unit 1: Identity (question forms, verb tenses review)",
+    "kind": "theory",
+    "n": 76,
+    "learn": true
+   },
+   {
+    "id": "U2",
+    "name": "Unit 2: Tales (present perfect, narrative tenses, telling a story)",
+    "kind": "theory",
+    "n": 77,
+    "learn": true
+   },
+   {
+    "id": "U3",
+    "name": "Unit 3: Future (plans, predictions, misunderstandings)",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   },
+   {
+    "id": "U4",
+    "name": "Unit 4: Jobs (obligation, used to and would, reaching agreement)",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   },
+   {
+    "id": "U5",
+    "name": "Unit 5: Solutions (comparatives, question tags, polite requests)",
+    "kind": "theory",
+    "n": 72,
+    "learn": true
+   },
+   {
+    "id": "U6",
+    "name": "Unit 6: Emotion (real and hypothetical conditionals, giving news)",
+    "kind": "theory",
+    "n": 67,
+    "learn": true
+   },
+   {
+    "id": "U7",
+    "name": "Unit 7: Success (present perfect continuous, ability, clarifying opinions)",
+    "kind": "theory",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "U8",
+    "name": "Unit 8: Communities (articles, quantifiers, relative clauses)",
+    "kind": "theory",
+    "n": 74,
+    "learn": true
+   },
+   {
+    "id": "U9",
+    "name": "Unit 9: History (past hypothetical conditional, the passive, uncertainty)",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   },
+   {
+    "id": "U10",
+    "name": "Unit 10: World (reported speech, verb patterns, advice and warnings)",
+    "kind": "theory",
+    "n": 79,
+    "learn": true
+   }
+  ]
+ }
+]
