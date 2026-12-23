@@ -48,13 +48,13 @@
   function fixImgs(c) {
     if (c.pk) {  // keep the path out of src so the browser does not ask for a file that is not there
       c.lectures.forEach(function (L) {
-        ["learn", "learn_ar"].forEach(function (k) { if (L[k]) L[k] = L[k].replace(/src="(img\/[^"]+)"/g, function (m, p) { return 'src="' + BLANK + '" data-pk="' + p + '"'; }); });
+        ["learn", "learn_ar", "sum", "sum_ar"].forEach(function (k) { if (L[k]) L[k] = L[k].replace(/src="(img\/[^"]+)"/g, function (m, p) { return 'src="' + BLANK + '" data-pk="' + p + '"'; }); });
       });
     }
     if (!c.imgs) return;
     c.items.forEach(function (it) { if (it.img && c.imgs[it.img]) it.img = c.imgs[it.img]; });
     c.lectures.forEach(function (L) {
-      ["learn", "learn_ar"].forEach(function (k) { if (L[k]) L[k] = L[k].replace(/src="(img\/[^"]+)"/g, function (m, p) { return 'src="' + (c.imgs[p] || p) + '"'; }); });
+      ["learn", "learn_ar", "sum", "sum_ar"].forEach(function (k) { if (L[k]) L[k] = L[k].replace(/src="(img\/[^"]+)"/g, function (m, p) { return 'src="' + (c.imgs[p] || p) + '"'; }); });
     });
   }
   // ------------------------------------------------------------- answer marker
@@ -432,7 +432,10 @@
   }
   // The app's own words in Egyptian when the switch is on: buttons, headings, hints, results.
   var UI = {
-    "Learn": "اتعلّم", "Practise": "اتمرّن", "Exam": "امتحان", "My mistakes": "غلطاتي", "All courses": "كل المواد", "All lectures": "كل المحاضرات", "Home": "الرئيسية",
+    "Learn": "اتعلّم", "Final summary": "ملخص الفاينال", "Jump to a lecture": "روح لمحاضرة", "Open the full lecture": "افتح المحاضرة كاملة", "Practise it": "اتمرّن عليها",
+    "The whole course on one page: what matters most from every lecture, with its pictures and exam traps. For the night before the final.": "المادة كلها في صفحة واحدة: أهم حاجة في كل محاضرة، بصورها وفخاخ الامتحان. لليلة الامتحان.",
+    "The summary of this lecture is being written.": "ملخص المحاضرة دي لسه بيتكتب.", "This course was written from the official course outline and standard textbooks, not from lecture slides. Where your lecture differs, follow your lecture.": "المادة دي مكتوبة من توصيف المقرر الرسمي والمراجع، مش من سلايدات المحاضرات. لو محاضرتك مختلفة، امشي على محاضرتك.", "Practise the whole course": "اتمرّن على المادة كلها",
+    "Practise": "اتمرّن", "Exam": "امتحان", "My mistakes": "غلطاتي", "All courses": "كل المواد", "All lectures": "كل المحاضرات", "Home": "الرئيسية",
     "Start": "ابدأ", "Continue": "كمّل", "Open": "افتح", "Next": "اللي بعده", "Finish": "خلّص", "Close": "اقفل", "Done": "تمام", "Check": "صحّح", "Save": "احفظ", "Clear": "امسح", "Read": "اقرا",
     "Flag": "علّم عليه", "Flagged": "متعلّم عليه", "Show the choices": "ورّيني الاختيارات", "Show answer": "ورّيني الإجابة", "Show the answer": "ورّيني الإجابة", "Skip": "عدّي",
     "Answer in your head first.": "جاوب في دماغك الأول.", "Right.": "صح.", "Why": "ليه", "Why not the others": "ليه الباقي لأ", "True": "True · صح", "False": "False · غلط",
@@ -828,12 +831,14 @@
     if (d) host.querySelector("#exc").onclick = function () { delete S.exam[C.id]; save(); if (after) after(); else route(); };
   }
   function learnTab(C, P, lec) {
-    var st = stats(C);
-    if (lec) return lecture(C, P, lec, st);
+    var st = stats(C), hasSum = C.lectures.some(function (l) { return l.sum; });
+    var sub = hasSum ? '<nav class="tabs sub"><a class="tab" href="#c/' + C.id + '/learn" aria-selected="' + (lec !== "~sum") + '">Lectures</a><a class="tab" href="#c/' + C.id + '/learn/~sum" aria-selected="' + (lec === "~sum") + '">Final summary</a></nav>' : "";
+    if (lec === "~sum" && hasSum) return summary(C, P, sub);
+    if (lec && lec !== "~sum") return lecture(C, P, lec, st);
     var N = nextLec(C, st), plan = planLine(C, st), k = 0, groups = [["theory", "Lectures"], ["practical", "Practical"]];
     var newc = !C.items.some(function (it) { return S.r[it.id]; }), op1 = newc && N ? C.items.filter(function (it) { return it.lec === N.id && it.t === "mcq" && it.ex; })[0] : null;
     var hard = S.past[C.id] ? C.items.filter(function (it) { return S.r[it.id] && S.r[it.id][1] >= 2; }) : [];
-    P.innerHTML = (op1 ? '<h2>Start with one question.</h2><div id="cfirst"></div>' : "") +
+    P.innerHTML = sub + (op1 ? '<h2>Start with one question.</h2><div id="cfirst"></div>' : "") +
       (hard.length ? '<div class="next"><span><b>What you found hard</b><small>The ones you missed more than once, a few at a time.</small></span><button class="btn ghost" id="hard">Open</button></div>' : "") +
       (plan ? '<p class="note">' + esc(plan) + ' <a href="#" id="chg">Change the date</a></p>' : "") + '<div id="exa"></div>' +
       (N ? '<div class="next"><span><b>' + esc(N.name) + '</b><small>' + stateWords(st[N.id]) + '</small></span><a class="btn" href="#s/' + C.id + '/' + encodeURIComponent(N.id) + '">' + (st[N.id].met ? "Continue" : "Start") + '</a></div>' : "") +
@@ -846,6 +851,45 @@
     var chg = P.querySelector("#chg"); if (chg) chg.onclick = function (e) { e.preventDefault(); examAsk(C, P.querySelector("#exa")); };
     if (op1) inlineQ(C, op1, P.querySelector("#cfirst"), "", true);
     var hd = P.querySelector("#hard"); if (hd) hd.onclick = function () { sit(C, shuffle(hard).slice(0, 10), {name: "What you found hard", say: C.name, back: function () { goTo("#c/" + C.id + "/learn"); }}); };
+  }
+  // Final summary: every lecture's short revision block on one page, in lecture order. A block is filled when it
+  // comes near the screen, so a long course does not fetch all its pictures at once.
+  function summary(C, P, sub) {
+    var ls = C.lectures.filter(function (l) { return l.kind === "theory"; }).concat(C.lectures.filter(function (l) { return l.kind !== "theory"; }));
+    var anyAr = ls.some(function (l) { return l.sum_ar; }), ar = false;
+    P.innerHTML = sub + '<p class="note">The whole course on one page: what matters most from every lecture, with its pictures and exam traps. For the night before the final.</p>' +
+      (/Written from the official course outline/.test(ls[0].learn || "") ? '<p class="note">This course was written from the official course outline and standard textbooks, not from lecture slides. Where your lecture differs, follow your lecture.</p>' : "") +
+      (anyAr ? '<p><button class="tbtn" id="sar" lang="ar-EG" dir="rtl" aria-pressed="false">اقرا الدرس بالمصري</button></p>' : "") +
+      '<details class="own"><summary>Jump to a lecture</summary><ol class="sumtoc">' + ls.map(function (L, i) { return '<li><a href="#" data-j="' + i + '">' + esc(L.name) + '</a></li>'; }).join("") + '</ol></details>' +
+      '<p class="hint">Touch any English word for its meaning and to hear it.</p><div id="sums">' + ls.map(function (L, i) {
+        return '<section class="sumsec" data-i="' + i + '">' + (L.kind === "practical" ? '<p class="setname">Practical</p>' : "") + '<h2>' + esc(L.name) + '</h2><div class="learn tw sumbody"></div>' +
+          '<p class="sumgo"><a class="pill" href="#c/' + C.id + '/learn/' + encodeURIComponent(L.id) + '">Open the full lecture</a>' + (L.n ? ' <a class="pill" href="#s/' + C.id + '/' + encodeURIComponent(L.id) + '">Practise it</a>' : "") + '</p></section>';
+      }).join("") + '</div><div class="dock"><a class="btn wide" href="#c/' + C.id + '/practise">Practise the whole course</a></div>';
+    var secs = [].slice.call(P.querySelectorAll(".sumsec"));
+    function fill(sec, force) {
+      if (sec._ar === ar && !force) return; sec._ar = ar;
+      var L = ls[+sec.getAttribute("data-i")], box = sec.querySelector(".sumbody"), useAr = ar && L.sum_ar;
+      box.innerHTML = '<article>' + (useAr ? L.sum_ar : L.sum || '<p class="empty">The summary of this lecture is being written.</p>') + '</article>';
+      if (useAr) { box.setAttribute("dir", "rtl"); box.setAttribute("lang", "ar-EG"); box.classList.add("ar"); } else { box.removeAttribute("dir"); box.removeAttribute("lang"); box.classList.remove("ar"); }
+    }
+    var io = null, seen = [];
+    if (window.IntersectionObserver) {
+      io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { seen[+e.target.getAttribute("data-i")] = 1; fill(e.target); } }); }, {rootMargin: "700px 0px"});
+      secs.forEach(function (x) { io.observe(x); });
+    } else secs.forEach(function (x, i) { seen[i] = 1; fill(x); });
+    [].forEach.call(P.querySelectorAll("[data-j]"), function (a) {
+      a.onclick = function (e) { e.preventDefault(); var x = secs[+a.getAttribute("data-j")]; seen[+a.getAttribute("data-j")] = 1; fill(x); a.closest("details").open = false; x.scrollIntoView({block: "start"}); };
+    });
+    var sb = P.querySelector("#sar");
+    if (sb) {
+      sb.onclick = function () {
+        ar = !ar; sb.setAttribute("aria-pressed", ar ? "true" : "false"); sb.textContent = ar ? "Back to English" : "اقرا الدرس بالمصري";
+        if (ar) { sb.removeAttribute("lang"); sb.removeAttribute("dir"); } else { sb.setAttribute("lang", "ar-EG"); sb.setAttribute("dir", "rtl"); }
+        secs.forEach(function (x, i) { if (seen[i]) fill(x); });
+        S.arLearn = ar; save();
+      };
+      if (S.arLearn) sb.onclick();
+    }
   }
   function goTo(h) { if (location.hash === h) route(); else location.hash = h; }
   // A lecture opens on one of its own questions, then the notes, then one action (retention 1; fun 7; design 8).

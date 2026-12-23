@@ -210,3 +210,17 @@ a.course.off{cursor:pointer}
 
 /* diagram labels keep their left-to-right anchors inside an Arabic lesson */
 figure svg,figure svg text{direction:ltr}
+
+.tabs.sub{margin:0 0 14px}
+.tabs.sub .tab{min-height:38px;font-size:14px;border-radius:19px}
+.sumsec{margin:0 0 22px;scroll-margin-top:70px}
+.sumsec h2{margin:2px 0 8px}
+.sumbody{min-height:120px}
+.sumtoc{margin:8px 0 0;padding-inline-start:1.4em}
+.sumtoc li{margin:6px 0}
+.sumgo{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.learn .keys{padding-inline-start:1.2em;margin:0 0 8px}
+.learn .keys li{margin:5px 0}
+.learn .trap h4{margin:0 0 4px}
+.learn .trap ul{margin:0;padding-inline-start:1.2em}
+.learn .one{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--acc,var(--act))}
