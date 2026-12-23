@@ -457,7 +457,7 @@
     // fourth pass
     "Begun": "بدأت فيها", "Most of it met": "قابلت أغلبها", "All met": "قابلتها كلها", "Not yet.": "لسه.",
     "It stands.": "ثابتة.", "Most of this stands.": "أغلبها ثابت.", "Much of this is not yet right.": "لسه كتير منها مش مظبوط.", "The case in one line": "الحالة في سطر",
-    "The true version:": "الجملة الصح:", "A false version would say:": "الجملة الغلط كانت هتقول:", "Say it out loud once.": "قولها بصوت عالي مرة.", "A hint": "تلميحة",
+    "The true version:": "الجملة الصح:", "A false version would say:": "الجملة الغلط كانت هتقول:", "Say it out loud once.": "قولها بصوت عالي مرة.", "A hint": "تلميحة", "Weigh the words in bold.": "ركّز في الكلام التقيل.", "It is true.": "الجملة صح.", "It is false.": "الجملة غلط.",
     "Hard ones. Here is one you know.": "دول صعبين. خد واحد إنت عارفه.", "Here it is. It will come back to you.": "أهي الإجابة. وهترجعلك تاني.", "You saw this one last time.": "السؤال ده شفته المرة اللي فاتت.",
     "Just one": "سؤال واحد", "One question you have met before.": "سؤال واحد قابلته قبل كده.", "Words of this lecture": "كلمات المحاضرة دي",
     "Done.": "خلصت.", "The ones you had right": "اللي جاوبتهم صح", "Five questions from a friend": "خمس أسئلة من صاحبك", "See this course": "شوف المادة دي", "One more case": "حالة كمان",
@@ -513,6 +513,7 @@
     [/^You named (\d+) of (\d+) key points\.$/, "قلت $1 من $2 نقط أساسية."], [/^You first met this on (.+)\. Still yours\.$/, "أول مرة قابلتها كانت $1. ولسه معاك."], [/^(.+): complete\.$/, "$1: خلصت."], [/^Today’s set is complete\.$/, "مجموعة النهارده خلصت."],
     // fourth pass
     [/^(.+): opened\.$/, "$1: اتفتحت."], [/^You still hold (\d+) questions? from (.+)\.$/, "لسه فاكر $1 سؤال من $2."], [/^From Year (\d), something you have already studied\.$/, "من سنة $1، حاجة إنت ذاكرتها قبل كده."],
+    [/^It starts: “([\s\S]+)”$/, "بتبدأ بـ: “$1”"],
     [/^It starts with “(.+)” and has (\d+) letters?\.$/, function (t, a, n) { return "بتبدأ بـ “" + a + "” وفيها " + n + " " + nLetters(n) + "."; }],
     [/^True, and not the one asked here: ([\s\S]+)$/, "صح، بس مش دي اللي متسألة هنا: $1"],
     [/^(Not started|Begun|Most of it met|All met|Held|Notes only)\. The rest of this lecture is waiting\.$/, function (t, s) { return STW[s] + ". باقي المحاضرة مستنيك."; }],
@@ -1168,6 +1169,11 @@
     var a = String(ans).split("|")[0].replace(/^@/, "").trim(), n = (a.match(/[A-Za-z0-9\u0621-\u064A]/g) || []).length, act = el.querySelector(".actions");
     if (act && a) act.insertAdjacentHTML("beforebegin", '<p class="hint hintl">It starts with “' + esc(a.charAt(0)) + '” and has ' + n + (n === 1 ? ' letter.' : ' letters.') + '</p>');
   }
+  var HELP = '<div class="help"><button class="linkb hn" type="button">A hint</button><button class="linkb rvl" type="button">Show the answer</button></div>';
+  function startsAt(el, ans, before) {   // a hint for an answer that is said, not typed: its first words
+    var w = String(ans).replace(/^@/, "").trim().split(/\s+/), n = w.length > 6 ? 3 : w.length > 2 ? 2 : 1;
+    before.insertAdjacentHTML("beforebegin", '<p class="hint hintl">It starts: “' + esc(w.slice(0, n).join(" ")) + (w.length > n ? " …" : "") + '”</p>');
+  }
   var REP = '<p class="repl"><button class="linkb rep" type="button">Report a mistake</button></p>';
   function review(C, it, ok, given) {
     var q = stemOf(it) || (it.t === "term" ? it.m : "");
@@ -1199,11 +1205,17 @@
       var mi = el.querySelector("#ans");
       el.querySelector("#show").onclick = function () { it._typed = false; render(C, it, el, exam, cb); var b = el.querySelector("#rv"); if (b) b.click(); };
       var mf = function () {
-        if (!mi.value.trim()) return; var ok = judge(mi.value, it.a, V2); mi.disabled = true; el.querySelector(".actions").remove();
+        if (!mi.value.trim()) return; var ok = judge(mi.value, it.a, V2); mi.disabled = true; el.querySelector(".actions").remove(); var hp0 = el.querySelector(".help"); if (hp0) hp0.remove();
         el.insertAdjacentHTML("beforeend", (ok && norm(mi.value) !== norm(it.a) ? '<p class="verdict ok">Accepted. Spelled: ' + enSpan(it.a) + '</p>' : verdict(ok, it.a)) + explain("Why", it.ex));
         cb(!!ok, mi.value);
       };
       el.querySelector("#chk").onclick = mf; mi.onkeydown = function (e) { if (e.key === "Enter") mf(); };
+      el.querySelector(".actions").insertAdjacentHTML("afterend", HELP);
+      el.querySelector(".hn").onclick = function () { hintAt(el, it.a); this.remove(); };
+      el.querySelector(".rvl").onclick = function () {
+        mi.disabled = true; el.querySelector(".actions").remove(); el.querySelector(".help").remove();
+        el.insertAdjacentHTML("beforeend", verdict(false, it.a) + explain("Why", it.ex)); cb(false, "");
+      };
     } else if (it.t === "mcq") {
       var opts = shuffle([[it.a, 1, ""]].concat(it.o.map(function (o, k) { return [o, 0, (it.why || [])[k] || ""]; })));
       el.innerHTML = h + '<h3>' + esc(it.q) + '</h3><div id="opts"></div>';
@@ -1213,6 +1225,7 @@
         box.querySelectorAll(".opt").forEach(function (b) {
           b.onclick = function () {
             var pick = opts[+b.dataset.k]; if (exam) return cb(!!pick[1], pick[0]);
+            var hp = el.querySelector(".help"); if (hp) hp.remove();
             lock(el, function (x) { return opts[+x.dataset.k][1]; }, b);
             el.querySelectorAll(".opt").forEach(function (x) { var o = opts[+x.dataset.k]; if (!o[1] && o[2] && x === b) x.insertAdjacentHTML("beforeend", '<span class="why">Why not: ' + enSpan(o[2]) + '</span>'); });
             el.insertAdjacentHTML("beforeend", (pick[1] ? '<p class="verdict ok">Right.</p>' : '<p class="verdict notyet">Not yet. The answer: ' + enSpan(it.a) + '</p>') + explain("Why", it.ex) +
@@ -1220,6 +1233,21 @@
             cb(!!pick[1], pick[0]);
           };
         });
+        if (!exam) {            // help while practising: wrong choices struck out, or the answer shown (counted as not yet)
+          box.insertAdjacentHTML("beforeend", HELP);
+          box.querySelector(".hn").onclick = function () {
+            var wrong = [].filter.call(box.querySelectorAll(".opt"), function (x) { return !opts[+x.dataset.k][1]; });
+            shuffle(wrong).slice(0, Math.max(wrong.length - 1, 1)).forEach(function (x) { x.classList.add("out"); x.onclick = null; x.setAttribute("aria-disabled", "true"); });
+            this.remove();
+          };
+          box.querySelector(".rvl").onclick = function () {
+            box.querySelector(".help").remove();
+            lock(el, function (x) { return opts[+x.dataset.k][1]; }, null);
+            el.insertAdjacentHTML("beforeend", verdict(false, it.a) + explain("Why", it.ex) +
+              (it.o.some(function (o, k) { return (it.why || [])[k]; }) ? '<details class="own"><summary>Why not the others</summary>' + it.o.map(function (o, k) { return (it.why || [])[k] ? '<p><b>' + esc(o) + '</b><br>' + esc(it.why[k]) + '</p>' : ""; }).join("") + '</details>' : ""));
+            cb(false, "");
+          };
+        }
       };
       if (exam || S.opt.atOnce) show();
       else {
@@ -1232,12 +1260,28 @@
       el.querySelectorAll(".opt").forEach(function (b) {
         b.onclick = function () {
           var ok = (b.dataset.v === "1") === truth, said = b.dataset.v === "1" ? "True" : "False"; if (exam) return cb(ok, said);
+          var hp = el.querySelector(".help"); if (hp) hp.remove(); var hl0 = el.querySelector(".hintl"); if (hl0) hl0.remove();
           lock(el, function (x) { return (x.dataset.v === "1") === truth; }, b);
           var body = it.t === "tf1" ? esc(it.fix || "") : !truth ? tfVersion("The true version:", it.F, it.T) : !ok ? tfVersion("A false version would say:", it.T, it.F) : "";
           el.insertAdjacentHTML("beforeend", '<div class="explain"><b>' + (ok ? "Right. " : "Not yet. ") + (truth ? "It is true." : "It is false.") + '</b>' + body + '</div>');
           cb(ok, said);
         };
       });
+      if (!exam) {
+        el.insertAdjacentHTML("beforeend", HELP);
+        var thn = el.querySelector(".hn");
+        if (it.t === "tf" && it.T && it.F && it.T !== it.F) thn.onclick = function () {      // the words to weigh: where the true and the false version part
+          el.querySelector("h3").innerHTML = diffHtml(truth ? it.F : it.T, it._shown);
+          el.querySelector(".help").insertAdjacentHTML("beforebegin", '<p class="hint hintl">Weigh the words in bold.</p>'); this.remove();
+        }; else thn.remove();
+        el.querySelector(".rvl").onclick = function () {
+          el.querySelector(".help").remove(); var hl = el.querySelector(".hintl"); if (hl) hl.remove();
+          lock(el, function (x) { return (x.dataset.v === "1") === truth; }, null);
+          var body = it.t === "tf1" ? esc(it.fix || "") : !truth ? tfVersion("The true version:", it.F, it.T) : "";
+          el.insertAdjacentHTML("beforeend", '<div class="explain"><b>' + (truth ? "It is true." : "It is false.") + '</b>' + body + '</div>');
+          cb(false, "");
+        };
+      }
     } else if (it.t === "blank") {
       var parts = [], re = /\{\{([^}]+)\}\}/g, m, last = 0;
       while ((m = re.exec(it.text))) { parts.push([it.text.slice(last, m.index), m[1]]); last = re.lastIndex; }
@@ -1287,12 +1331,13 @@
       var q = pool[Math.floor(Math.random() * pool.length)], model = q[1].charAt(0) === "@";
       it._ask = q[0]; it._ans = model ? q[1].slice(1) : q[1];
       el.innerHTML = h + '<img src="' + esc(it.img) + '" alt="Picture from the practical files">' + '<h3>' + esc(q[0]) + '</h3>' +
-        (model ? '<p class="lead">Say your answer out loud, then turn it over.</p><button class="btn wide" id="turn">Show the answer</button>'
+        (model ? '<p class="lead">Say your answer out loud, then turn it over.</p><button class="btn wide" id="turn">Show the answer</button>' + (exam ? "" : '<div class="help"><button class="linkb hn" type="button">A hint</button></div>')
                : '<input class="ans" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type your answer"><div class="actions"><button class="btn ghost" id="show">' + (exam ? "Skip" : "A hint") + '</button><button class="btn" id="chk">Check</button></div>');
       var facts = (it.facts && it.facts.length) ? '<div class="explain"><b>About this picture</b>' + esc(it.names.charAt(0) === "@" ? "" : it.names.split("|")[0]) + '<ul>' + it.facts.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + '</ul></div>' : "";
       if (model) {
+        var mh = el.querySelector(".hn"); if (mh) mh.onclick = function () { startsAt(el, it._ans, el.querySelector("#turn")); this.parentNode.remove(); };
         el.querySelector("#turn").onclick = function () {
-          this.remove();
+          this.remove(); var hp = el.querySelector(".help"); if (hp) hp.remove();
           el.insertAdjacentHTML("beforeend", explain("Model answer", it._ans) + facts + '<div class="actions"><button class="btn ghost" id="no">Not yet</button><button class="btn" id="yes">I had it</button></div>');
           el.querySelector("#no").onclick = function () { this.parentNode.remove(); cb(false); };
           el.querySelector("#yes").onclick = function () { this.parentNode.remove(); cb(true); };
@@ -1318,9 +1363,10 @@
     } else if (it.t === "card" || it.t === "recall") {
       var front = it.t === "card" ? it.f : it.q, bk = it.t === "card" ? it.b : it.a;
       el.innerHTML = h + '<h3>' + esc(front) + '</h3>' + (it.t === "recall" ? '<textarea class="ans" id="ans" rows="4" placeholder="Write what you remember"></textarea>' : '<p class="lead">Answer in your head, then turn it over.</p>') +
-        '<button class="btn wide" id="turn" style="margin-top:10px">Show the answer</button>';
+        '<button class="btn wide" id="turn" style="margin-top:10px">Show the answer</button>' + (exam ? "" : '<div class="help"><button class="linkb hn" type="button">A hint</button></div>');
+      var ch = el.querySelector(".hn"); if (ch) ch.onclick = function () { startsAt(el, bk, el.querySelector("#turn")); this.parentNode.remove(); };
       el.querySelector("#turn").onclick = function () {
-        this.remove();
+        this.remove(); var hp = el.querySelector(".help"); if (hp) hp.remove();
         if (it.t === "recall" && it.keys && it.keys.length) {     // with key points the engine marks it: right when at least half are named
           var ta = el.querySelector("#ans"), typed = ta.value, txt = norm(typed);
           var got = it.keys.filter(function (k) { return k.split("|").some(function (w) { return norm(w) && txt.indexOf(norm(w)) >= 0; }); }), rok = got.length * 2 >= it.keys.length;

@@ -224,3 +224,7 @@ figure svg,figure svg text{direction:ltr}
 .learn .trap h4{margin:0 0 4px}
 .learn .trap ul{margin:0;padding-inline-start:1.2em}
 .learn .one{margin:10px 0 0;padding:10px 12px;border-radius:10px;border:1px solid var(--acc,var(--act))}
+
+.help{display:flex;justify-content:space-between;gap:16px;margin:0 2px}
+.help .linkb:only-child{margin-inline-start:auto}
+.opt.out{opacity:.38;text-decoration:line-through;pointer-events:none}
