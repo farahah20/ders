@@ -228,3 +228,7 @@ figure svg,figure svg text{direction:ltr}
 .help{display:flex;justify-content:space-between;gap:16px;margin:0 2px}
 .help .linkb:only-child{margin-inline-start:auto}
 .opt.out{opacity:.38;text-decoration:line-through;pointer-events:none}
+
+.learn .tnote{margin:12px 0;padding:10px 12px;border-inline-start:3px solid var(--act);border-radius:8px;background:var(--surface2,rgba(127,127,127,.09))}
+.learn .tnote>b:first-child{display:block;font-size:13px;letter-spacing:.02em;color:var(--act);margin-bottom:4px}
+.learn .tnote>:last-child{margin-bottom:0}

@@ -223,16 +223,72 @@
   "id": "patho",
   "name": "General Pathology",
   "counts": {
-   "mcq": 320,
-   "tf": 220,
-   "card": 76,
-   "recall": 61,
-   "case": 16,
-   "pic": 19,
-   "blank": 137,
-   "tf1": 161
+   "mcq": 635,
+   "tf": 289,
+   "card": 122,
+   "recall": 101,
+   "case": 27,
+   "pic": 45,
+   "blank": 191,
+   "tf1": 282
   },
   "lectures": [
+   {
+    "id": "IN1",
+    "name": "Inflammation I: definition, cardinal signs, vascular events, exudate and complement",
+    "kind": "theory",
+    "n": 68,
+    "learn": true
+   },
+   {
+    "id": "IN2",
+    "name": "Inflammation II: chemotaxis, phagocytosis, acute vs chronic, chemical mediators",
+    "kind": "theory",
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "IN3",
+    "name": "Inflammation III: acute non-suppurative types and granuloma",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   },
+   {
+    "id": "IN4",
+    "name": "Inflammation IV: suppurative inflammation, abscess, cellulitis, fate and pyemia",
+    "kind": "theory",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "CI1",
+    "name": "Cell injury I: causes, reversible injury, fatty change, hemochromatosis, calcification, amyloidosis",
+    "kind": "theory",
+    "n": 84,
+    "learn": true
+   },
+   {
+    "id": "CI2",
+    "name": "Cell injury II: necrosis and its types, apoptosis",
+    "kind": "theory",
+    "n": 65,
+    "learn": true
+   },
+   {
+    "id": "NE1",
+    "name": "Neoplasia I: cancer, causes, carcinogens, classification, benign vs malignant",
+    "kind": "theory",
+    "n": 92,
+    "learn": true
+   },
+   {
+    "id": "NE2",
+    "name": "Neoplasia II: spread, angiogenesis, epithelial and mesenchymal tumours, paraneoplastic syndrome",
+    "kind": "theory",
+    "n": 111,
+    "learn": true
+   },
    {
     "id": "TR",
     "name": "Tissue renewal, regeneration and repair",
@@ -259,6 +315,20 @@
     "name": "Circulatory disorders (35–62): embolism, edema, gangrene, DIC",
     "kind": "theory",
     "n": 265,
+    "learn": true
+   },
+   {
+    "id": "P-injury",
+    "name": "Cell injury (practical)",
+    "kind": "practical",
+    "n": 21,
+    "learn": true
+   },
+   {
+    "id": "P-neo",
+    "name": "Neoplasia (practical)",
+    "kind": "practical",
+    "n": 27,
     "learn": true
    },
    {
