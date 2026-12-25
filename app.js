@@ -440,7 +440,7 @@
     "Flag": "علّم عليه", "Flagged": "متعلّم عليه", "Show the choices": "ورّيني الاختيارات", "Show answer": "ورّيني الإجابة", "Show the answer": "ورّيني الإجابة", "Skip": "عدّي",
     "Answer in your head first.": "جاوب في دماغك الأول.", "Right.": "صح.", "Why": "ليه", "Why not the others": "ليه الباقي لأ", "True": "True · صح", "False": "False · غلط",
     "Not yet": "لسه", "I had it": "كنت عارفها", "Try these again": "جرّب دول تاني", "Start the next": "ابدأ اللي بعده", "Hand over": "ادّي الموبايل", "Send them as a link": "ابعتهم لينك",
-    "Start with one question.": "ابدأ بسؤال واحد.", "Carry on.": "كمّل.", "Still with you.": "لسه معاك.", "Your year": "سنتك", "Today’s set": "مجموعة النهارده", "Next": "اللي بعده",
+    "Start with one question": "ابدأ بسؤال واحد", "Carry on": "كمّل", "Still with you": "لسه معاك", "Starting": "في البداية", "Building": "بتبني", "Steady": "ماشي كويس", "Strong": "قوي", "Exam ready": "جاهز للامتحان", "Your year": "سنتك", "Today’s set": "مجموعة النهارده", "Next": "اللي بعده",
     "Pick up where you stopped": "كمّل من مكان ما وقفت", "What you met before, brought back, with a few new ones.": "اللي قابلته قبل كده راجعلك، ومعاه كام سؤال جديد.",
     "Ten more from this lecture": "عشرة كمان من المحاضرة دي", "Practise this lecture": "اتمرّن على المحاضرة دي", "The notes": "الشرح", "Before you read: can you answer this?": "قبل ما تقرا: تعرف تجاوب ده؟",
     "Touch any English word for its meaning and to hear it.": "دوس على أي كلمة إنجليزي تشوف معناها وتسمعها.", "Choose a set yourself": "اختار مجموعة بنفسك", "Lectures": "المحاضرات", "Practical": "العملي", "Question type": "نوع السؤال",
@@ -531,7 +531,7 @@
     [/^(\d+(?: \+ \d+)?) credit hours?$/, function (t, h) { return hoursAr(h); }], [/^(\d+) cr$/, function (t, h) { return cnt(h, "ساعة", "ساعتين", "ساعات", "ساعة"); }],
     [/^(\d+) lectures$/, function (t, n) { return lecsAr(n); }], [/^(\d+) lectures and practical sections$/, "عدد المحاضرات والعملي: $1"],
     [/^Classes and credit hours from the college Courses Study Plan\. Whole programme: (\d+) credit hours\.$/, "المواد والساعات المعتمدة من الخطة الدراسية للكلية. البرنامج كله: $1 ساعة معتمدة."],
-    [/^question (\d+) of (\d+)$/, "سؤال $1 من $2"],
+    [/^question (\d+) of (\d+)$/, "سؤال $1 من $2"], [/^· (\d+)% proficiency · ([\d,]+) XP$/, "· مستوى $1% · $2 XP"],
     [/^Terms · (.+)$/, function (t, x) { return "مصطلحات · " + (UI[x] || x.replace(/^(\d+) lectures$/, function (a, n) { return lecsAr(n); })); }],
     [/^Why not “([\s\S]+)”:$/, "ليه مش “$1”:"],
     [/^Joined with what was here: (\d+) answered questions now\.$/, "اتجمع مع اللي كان هنا: دلوقتي عندك $1 سؤال جاوبته."],
@@ -543,7 +543,7 @@
   var ORIG = typeof WeakMap === "function" ? new WeakMap() : null;
   function uiFill() {
     if (!ORIG) return;
-    document.body.classList.toggle("eg", !!S.eg);
+    document.body.classList.toggle("eg", !!S.eg); document.documentElement.dir = S.eg ? "rtl" : "ltr";
     document.querySelectorAll("[data-eg]").forEach(function (x) {
       if (x._en == null) x._en = x.textContent;
       var want = S.eg ? x.getAttribute("data-eg") : x._en;
@@ -633,7 +633,7 @@
     if (BADREAD) html += '<p class="note">Your saved progress could not be read just now, so nothing is being written over it. Reload the page; if this stays, open About and restore your saved file.</p>';
     else if (NOSAVE) html += '<p class="note">This browser is not keeping your progress. Open Ders in your normal browser window to keep it.</p>';
     if (S.moved) { html += '<p class="note">Ders has been rebuilt. Every year, course and lecture is where it was, and everything you did is still yours.</p>'; delete S.moved; save(); }
-    html += '<h1>' + (away ? "Still with you." : used ? "Carry on." : "Start with one question.") + '</h1><div id="hold"></div><div id="first"></div><div id="nextact"></div>';
+    html += '<h1>' + (away ? "Still with you" : used ? "Carry on" : "Start with one question") + '</h1><div id="hold"></div><div id="first"></div><div id="nextact"></div>';
     html += '<h2>Your year</h2><div class="chips">' + Y.map(function (x) {
       return '<button class="chip" data-year="' + x.n + '" aria-pressed="' + (x.n === y.n) + '">Year ' + x.n + '</button>';
     }).join("") + '</div>';
@@ -839,14 +839,14 @@
     var N = nextLec(C, st), plan = planLine(C, st), k = 0, groups = [["theory", "Lectures"], ["practical", "Practical"]];
     var newc = !C.items.some(function (it) { return S.r[it.id]; }), op1 = newc && N ? C.items.filter(function (it) { return it.lec === N.id && it.t === "mcq" && it.ex; })[0] : null;
     var hard = S.past[C.id] ? C.items.filter(function (it) { return S.r[it.id] && S.r[it.id][1] >= 2; }) : [];
-    P.innerHTML = sub + (op1 ? '<h2>Start with one question.</h2><div id="cfirst"></div>' : "") +
+    P.innerHTML = sub + (op1 ? '<h2>Start with one question</h2><div id="cfirst"></div>' : "") +
       (hard.length ? '<div class="next"><span><b>What you found hard</b><small>The ones you missed more than once, a few at a time.</small></span><button class="btn ghost" id="hard">Open</button></div>' : "") +
       (plan ? '<p class="note">' + esc(plan) + ' <a href="#" id="chg">Change the date</a></p>' : "") + '<div id="exa"></div>' +
       (N ? '<div class="next"><span><b>' + esc(N.name) + '</b><small>' + stateWords(st[N.id]) + '</small></span><a class="btn" href="#s/' + C.id + '/' + encodeURIComponent(N.id) + '">' + (st[N.id].met ? "Continue" : "Start") + '</a></div>' : "") +
       groups.map(function (g) {
         var ls = C.lectures.filter(function (l) { return l.kind === g[0]; });
         return ls.length ? '<h2>' + g[1] + '</h2><div class="list">' + ls.map(function (L, j) {
-          return '<a class="row' + (N && N.id === L.id ? " here" : "") + '" href="#c/' + C.id + '/learn/' + encodeURIComponent(L.id) + '"><span><b>' + esc(L.name) + '</b><br><small>' + g[1].replace(/s$/, "") + ' ' + (j + 1) + ' of ' + ls.length + ' · ' + stateWords(st[L.id]) + '</small></span><span class="pill">' + (L.learn ? "Read" : "Practise") + '</span></a>';
+          return '<a class="row' + (N && N.id === L.id ? " here" : "") + '" href="#c/' + C.id + '/learn/' + encodeURIComponent(L.id) + '"><span class="tn' + (g[0] === "practical" ? " lo" : "") + (stateWords(st[L.id]) === "Held" ? " held" : "") + '" aria-hidden="true">' + (j + 1) + '</span><span><b>' + esc(L.name) + '</b><br><small>' + g[1].replace(/s$/, "") + ' ' + (j + 1) + ' of ' + ls.length + ' · ' + stateWords(st[L.id]) + '</small></span><span class="pill">' + (L.learn ? "Read" : "Practise") + '</span></a>';
         }).join("") + '</div>' : "";
       }).join("") + (plan ? "" : '<p style="margin-top:18px"><a href="#" id="chg">Set your exam date</a></p>');
     var chg = P.querySelector("#chg"); if (chg) chg.onclick = function (e) { e.preventDefault(); examAsk(C, P.querySelector("#exa")); };
@@ -900,7 +900,7 @@
     var same = C.lectures.filter(function (l) { return l.kind === L.kind; }), full = !!L.learn_ar, short = !full && C.ar && C.ar[L.id];
     var en = L.learn || '<p class="empty" data-eg="الشرح المفصّل للمحاضرة دي لسه بيتكتب. اتمرّن عليها دلوقتي: كل إجابة معاها السبب.">The explained notes for this lecture are being written. Practise it now: every answer comes with its reason.</p>';
     var opener = C.items.filter(function (it) { return it.lec === L.id && it.t === "mcq" && it.ex && !S.r[it.id]; })[0];
-    P.innerHTML = '<a class="pill" href="#c/' + C.id + '/learn">All lectures</a><p class="setname" style="margin-top:12px">' + (L.kind === "practical" ? "Practical " : "Lecture ") + (same.indexOf(L) + 1) + ' of ' + same.length + ' · ' + stateWords(st[L.id]) + '</p><h1 style="margin-top:0">' + esc(L.name) + '</h1>' +
+    P.innerHTML = '<a class="pill" href="#c/' + C.id + '/learn">All lectures</a><p class="setname" style="margin-top:12px">' + (L.kind === "practical" ? "Practical " : "Lecture ") + (same.indexOf(L) + 1) + ' of ' + same.length + ' · ' + stateWords(st[L.id]) + '</p><div class="lhead"><span class="tn' + (L.kind === "practical" ? " lo" : "") + '" aria-hidden="true">' + (same.indexOf(L) + 1) + '</span><h1>' + esc(L.name) + '</h1></div>' +
       (opener ? '<h2>Before you read: can you answer this?</h2><div id="first"></div>' : "") + '<div id="lwords"></div>' +
       '<h2>The notes</h2>' + (full ? '<p><button class="tbtn" id="lar" lang="ar-EG" dir="rtl" aria-pressed="false">اقرا الدرس بالمصري</button></p>' : short ? '<details class="own"><summary lang="ar-EG" dir="rtl">الدرس ده بالمصري في سطرين</summary><div class="arl" dir="rtl" lang="ar-EG">' + C.ar[L.id] + '</div></details>' : "") +
       '<p class="hint">Touch any English word for its meaning and to hear it.</p><div class="learn tw" id="lrn">' + en + '</div>' +
