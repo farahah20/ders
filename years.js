@@ -102,7 +102,8 @@ window.COURSE_STYLE = {
   gmed:      {c: "#2E5E9C", k: "Md"},
   gsurg:     {c: "#6E3A8C", k: "Sg"},
   apharm:    {c: "#A0662A", k: "Ap"},
-  orad:      {c: "#3F4E6B", k: "Rd"}
+  orad:      {c: "#3F4E6B", k: "Rd"},
+  ortho:     {c: "#1F7A6C", k: "Or"}
 };
 // No exam countdown on the public hub: it serves every year. Add [course id, ISO date, time] rows to bring it back.
 window.FINALS = [];

@@ -2198,6 +2198,78 @@
   ]
  },
  {
+  "id": "ortho",
+  "name": "Orthodontics",
+  "counts": {
+   "mcq": 351,
+   "tf": 110,
+   "tf1": 86,
+   "blank": 80,
+   "card": 60,
+   "recall": 27,
+   "case": 9,
+   "pic": 58
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Growth and development of the craniofacial complex I",
+    "kind": "theory",
+    "n": 96,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Growth and development of the craniofacial complex II",
+    "kind": "theory",
+    "n": 83,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Normal development of dentition and occlusion",
+    "kind": "theory",
+    "n": 141,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "The six keys of normal occlusion",
+    "kind": "theory",
+    "n": 84,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Classification of malocclusion",
+    "kind": "theory",
+    "n": 98,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Etiology of malocclusion I",
+    "kind": "theory",
+    "n": 82,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Etiology of malocclusion II",
+    "kind": "theory",
+    "n": 95,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Etiology of malocclusion III",
+    "kind": "theory",
+    "n": 102,
+    "learn": true
+   }
+  ]
+ },
+ {
   "id": "pharm",
   "name": "Pharmacology",
   "counts": {
