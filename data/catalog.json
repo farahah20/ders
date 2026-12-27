@@ -3,12 +3,12 @@
   "id": "fixed",
   "name": "Fixed Prosthodontics",
   "counts": {
-   "mcq": 382,
+   "mcq": 480,
    "tf": 300,
    "card": 100,
-   "recall": 41,
+   "recall": 58,
    "case": 11,
-   "tf1": 35,
+   "tf1": 45,
    "blank": 26
   },
   "lectures": [
@@ -23,35 +23,35 @@
     "id": "FM",
     "name": "Chapter 2: Full metal crown",
     "kind": "theory",
-    "n": 88,
+    "n": 92,
     "learn": true
    },
    {
     "id": "MR",
     "name": "Path of insertion & mechanical principles",
     "kind": "theory",
-    "n": 248,
+    "n": 285,
     "learn": true
    },
    {
     "id": "BE",
     "name": "Biologic, durability & esthetic principles",
     "kind": "theory",
-    "n": 112,
+    "n": 120,
     "learn": true
    },
    {
     "id": "CP",
     "name": "All-ceramic crown preparation",
     "kind": "theory",
-    "n": 214,
+    "n": 250,
     "learn": true
    },
    {
     "id": "TR",
     "name": "Reduction of sound tooth structure and marginal integrity",
     "kind": "theory",
-    "n": 118,
+    "n": 158,
     "learn": true
    }
   ]
