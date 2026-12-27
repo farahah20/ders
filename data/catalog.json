@@ -2540,6 +2540,57 @@
   ]
  },
  {
+  "id": "removable4",
+  "name": "Removable Prosthodontics (401)",
+  "counts": {
+   "mcq": 266,
+   "tf": 82,
+   "tf1": 76,
+   "blank": 57,
+   "card": 41,
+   "recall": 18,
+   "case": 5,
+   "pic": 42
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Examination, diagnosis and treatment planning",
+    "kind": "theory",
+    "n": 122,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Impression making",
+    "kind": "theory",
+    "n": 143,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Jaw relation records",
+    "kind": "theory",
+    "n": 128,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Try-in",
+    "kind": "theory",
+    "n": 111,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Denture insertion",
+    "kind": "theory",
+    "n": 83,
+    "learn": true
+   }
+  ]
+ },
+ {
   "id": "uarab",
   "name": "Arabic Language",
   "counts": {
