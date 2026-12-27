@@ -2198,6 +2198,106 @@
   ]
  },
  {
+  "id": "orad4",
+  "name": "Oral and Maxillofacial Radiology (401)",
+  "counts": {
+   "mcq": 506,
+   "tf": 176,
+   "tf1": 144,
+   "blank": 126,
+   "card": 85,
+   "recall": 43,
+   "case": 12,
+   "pic": 149
+  },
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Principles of radiographic interpretation",
+    "kind": "theory",
+    "n": 95,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Radiographic interpretation of dental caries",
+    "kind": "theory",
+    "n": 92,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Radiographic interpretation of periodontal diseases",
+    "kind": "theory",
+    "n": 101,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Inflammatory jaw lesions I",
+    "kind": "theory",
+    "n": 120,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Inflammatory jaw lesions II",
+    "kind": "theory",
+    "n": 110,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Cysts of the jaws",
+    "kind": "theory",
+    "n": 108,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Benign odontogenic tumors of the jaws I",
+    "kind": "theory",
+    "n": 91,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Benign odontogenic tumors of the jaws II",
+    "kind": "theory",
+    "n": 94,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Benign non-odontogenic tumors of the jaws",
+    "kind": "theory",
+    "n": 119,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Malignant tumors of the jaws I",
+    "kind": "theory",
+    "n": 99,
+    "learn": true
+   },
+   {
+    "id": "L11",
+    "name": "Malignant tumors of the jaws II",
+    "kind": "theory",
+    "n": 90,
+    "learn": true
+   },
+   {
+    "id": "L12",
+    "name": "Bone diseases manifested in the jaws",
+    "kind": "theory",
+    "n": 122,
+    "learn": true
+   }
+  ]
+ },
+ {
   "id": "ortho",
   "name": "Orthodontics",
   "counts": {
