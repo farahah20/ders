@@ -3,55 +3,56 @@
   "id": "fixed",
   "name": "Fixed Prosthodontics",
   "counts": {
-   "mcq": 480,
+   "mcq": 674,
    "tf": 300,
    "card": 100,
-   "recall": 58,
+   "recall": 67,
    "case": 11,
-   "tf1": 45,
+   "tf1": 83,
    "blank": 26
   },
+  "final": 575,
   "lectures": [
    {
     "id": "T1",
     "name": "Chapter 1: Terminology and classifications",
     "kind": "theory",
-    "n": 115,
+    "n": 167,
     "learn": true
    },
    {
     "id": "FM",
     "name": "Chapter 2: Full metal crown",
     "kind": "theory",
-    "n": 92,
+    "n": 124,
     "learn": true
    },
    {
     "id": "MR",
     "name": "Path of insertion & mechanical principles",
     "kind": "theory",
-    "n": 285,
+    "n": 366,
     "learn": true
    },
    {
     "id": "BE",
     "name": "Biologic, durability & esthetic principles",
     "kind": "theory",
-    "n": 120,
+    "n": 135,
     "learn": true
    },
    {
     "id": "CP",
     "name": "All-ceramic crown preparation",
     "kind": "theory",
-    "n": 250,
+    "n": 294,
     "learn": true
    },
    {
     "id": "TR",
     "name": "Reduction of sound tooth structure and marginal integrity",
     "kind": "theory",
-    "n": 158,
+    "n": 175,
     "learn": true
    }
   ]
@@ -1537,27 +1538,35 @@
   "id": "gmed",
   "name": "General Medicine",
   "counts": {
-   "mcq": 315,
-   "tf": 107,
-   "blank": 37,
-   "card": 39,
-   "recall": 32,
-   "tf1": 14,
+   "mcq": 497,
+   "tf": 125,
+   "blank": 57,
+   "card": 56,
+   "recall": 53,
+   "tf1": 35,
    "case": 5
   },
+  "final": 269,
   "lectures": [
    {
     "id": "L1",
     "name": "Chapter 1: GIT (dysphagia, GI bleeding, peptic ulcer)",
     "kind": "theory",
-    "n": 119,
+    "n": 125,
+    "learn": true
+   },
+   {
+    "id": "L13",
+    "name": "Chapter 1 (part 2): Inflammatory bowel disease",
+    "kind": "theory",
+    "n": 11,
     "learn": true
    },
    {
     "id": "L2",
     "name": "Chapter 2 (part 1): Respiratory symptoms, acute infections and COPD",
     "kind": "theory",
-    "n": 103,
+    "n": 108,
     "learn": true
    },
    {
@@ -1578,21 +1587,56 @@
     "id": "L5",
     "name": "Chapter 3 (part 1): Anatomy of the heart and conduction",
     "kind": "theory",
-    "n": 67,
+    "n": 80,
     "learn": true
    },
    {
     "id": "L6",
     "name": "Chapter 3 (part 2): Acute coronary syndrome and the dental patient",
     "kind": "theory",
-    "n": 76,
+    "n": 94,
     "learn": true
    },
    {
     "id": "L7",
     "name": "Chapter 3 (part 3): Heart failure",
     "kind": "theory",
-    "n": 55,
+    "n": 64,
+    "learn": true
+   },
+   {
+    "id": "L11",
+    "name": "Chapter 3 (part 4): Hypertension and the dental patient",
+    "kind": "theory",
+    "n": 25,
+    "learn": true
+   },
+   {
+    "id": "L12",
+    "name": "Chapter 3 (part 5): Infective endocarditis, emergencies and CPR",
+    "kind": "theory",
+    "n": 17,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Chapter 4 (part 1): Jaundice, liver cirrhosis and liver failure",
+    "kind": "theory",
+    "n": 42,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Chapter 4 (part 2): Viral hepatitis",
+    "kind": "theory",
+    "n": 69,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Chapter 5: Kidney disease and chronic renal failure",
+    "kind": "theory",
+    "n": 64,
     "learn": true
    }
   ]
@@ -1995,91 +2039,92 @@
   "id": "opath",
   "name": "Oral and Maxillofacial Pathology",
   "counts": {
-   "mcq": 592,
+   "mcq": 1036,
    "tf": 288,
-   "tf1": 61,
+   "tf1": 85,
    "card": 107,
-   "recall": 104,
+   "recall": 235,
    "pic": 300,
    "blank": 121,
-   "case": 56
+   "case": 74
   },
+  "final": 815,
   "lectures": [
    {
     "id": "L1",
     "name": "Lecture 1: Dental caries",
     "kind": "theory",
-    "n": 89,
+    "n": 119,
     "learn": true
    },
    {
     "id": "L2",
     "name": "Lecture 2: Pathology of dental caries",
     "kind": "theory",
-    "n": 49,
+    "n": 81,
     "learn": true
    },
    {
     "id": "L3",
     "name": "Lecture 3: Pulp inflammation (Part I: significance of pulp anatomy, causes of pulpal irritation)",
     "kind": "theory",
-    "n": 62,
+    "n": 75,
     "learn": true
    },
    {
     "id": "L4",
     "name": "Lecture 4: Classification of pulp diseases (Part II)",
     "kind": "theory",
-    "n": 117,
+    "n": 197,
     "learn": true
    },
    {
     "id": "L5",
     "name": "Lecture 5: Dental periapical diseases",
     "kind": "theory",
-    "n": 107,
+    "n": 169,
     "learn": true
    },
    {
     "id": "L6",
     "name": "Lecture 6: Spread of dental infection",
     "kind": "theory",
-    "n": 99,
+    "n": 134,
     "learn": true
    },
    {
     "id": "L7",
     "name": "Lecture 7: Cysts I",
     "kind": "theory",
-    "n": 120,
+    "n": 247,
     "learn": true
    },
    {
     "id": "L8",
     "name": "Lecture 8: Cysts II",
     "kind": "theory",
-    "n": 93,
+    "n": 197,
     "learn": true
    },
    {
     "id": "L9",
     "name": "Lecture 9: Odontogenic tumours I (epithelial and malignant)",
     "kind": "theory",
-    "n": 143,
+    "n": 174,
     "learn": true
    },
    {
     "id": "L10",
     "name": "Lecture 10: Odontogenic tumours II (mesenchymal and mixed)",
     "kind": "theory",
-    "n": 91,
+    "n": 106,
     "learn": true
    },
    {
     "id": "L11",
     "name": "Lecture 11: Developmental anomalies of the teeth",
     "kind": "theory",
-    "n": 175,
+    "n": 248,
     "learn": true
    },
    {
@@ -2100,7 +2145,7 @@
     "id": "P-cysts",
     "name": "Practical 3: Cysts and odontogenic tumours",
     "kind": "practical",
-    "n": 181,
+    "n": 196,
     "learn": true
    },
    {

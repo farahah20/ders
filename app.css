@@ -258,3 +258,7 @@ html[dir=rtl] .xp,html[dir=rtl] .mark{direction:ltr}
 .learn article>figure figcaption{margin:0;padding:8px 16px;text-align:start;background:var(--surface);border-top:1px solid var(--line)}
 .learn article>figure:last-child{margin-bottom:-16px;border-bottom:0;border-radius:0 0 13px 13px;overflow:hidden}
 .learn.ar article>figure figcaption{text-align:right}
+
+.fpl{margin-top:16px}
+.tbl{overflow-x:auto}.tbl th,.tbl td{overflow-wrap:break-word}
+.tbl th,.tbl td{padding:8px;font-size:15px}

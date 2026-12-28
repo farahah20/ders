@@ -127,7 +127,7 @@
   // Ders, second rebuild (22 Dec 2026): every screen and flow written from the game study briefs in research/.
   // Kept from before, unchanged: the data, the loaders, the answer marker, and the renderers of typed answers.
   // =====================================================================
-  S.exam = S.exam || {}; S.opt = S.opt || {}; S.asked = S.asked || {}; S.la = S.la || {}; S.mk = S.mk || {}; S.past = S.past || {};
+  S.exam = S.exam || {}; S.opt = S.opt || {}; S.asked = S.asked || {}; S.la = S.la || {}; S.mk = S.mk || {}; S.past = S.past || {}; S.fp = S.fp || {};
   function live(id) { return CAT && CAT.some(function (c) { return c.id === id; }); }
   function lecName(C, id) { var L = C.lectures.find(function (l) { return l.id === id; }); return L ? L.name : id; }
   function dayNo() { var d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5); }
@@ -236,6 +236,7 @@
     Object.keys(o.la || {}).forEach(function (id) { if (!S.la[id] || o.la[id] > S.la[id]) S.la[id] = o.la[id]; });
     ["setDay", "savedAt", "bkAt"].forEach(function (k) { if (o[k] && (!S[k] || o[k] > S[k])) S[k] = o[k]; });
     if (o.helpSeen) S.helpSeen = 1;
+    S.fp = S.fp || {}; Object.keys(o.fp || {}).forEach(function (id) { if (S.fp[id] === undefined || (o.la || {})[id] >= (S.la[id] || 0)) S.fp[id] = o.fp[id]; });
   }
   // Another tab of Ders saved: join its record into this one, without saving back (the next answer here saves both).
   window.addEventListener("storage", function (e) {
@@ -435,6 +436,9 @@
     "Learn": "اتعلّم", "Final summary": "ملخص الفاينال", "Jump to a lecture": "روح لمحاضرة", "Open the full lecture": "افتح المحاضرة كاملة", "Practise it": "اتمرّن عليها",
     "The whole course on one page: what matters most from every lecture, with its pictures and exam traps. For the night before the final.": "المادة كلها في صفحة واحدة: أهم حاجة في كل محاضرة، بصورها وفخاخ الامتحان. لليلة الامتحان.",
     "The summary of this lecture is being written.": "ملخص المحاضرة دي لسه بيتكتب.", "This course was written from the official course outline and standard textbooks, not from lecture slides. Where your lecture differs, follow your lecture.": "المادة دي مكتوبة من توصيف المقرر الرسمي والمراجع، مش من سلايدات المحاضرات. لو محاضرتك مختلفة، امشي على محاضرتك.", "Practise the whole course": "اتمرّن على المادة كلها",
+    "By lecture": "بالمحاضرة", "Final practice": "تدريب الفاينال", "The next questions": "الأسئلة اللي بعدها", "Questions in one go": "كام سؤال في المرة", "Mixed practice": "تدريب مخلوط", "The ones you missed": "اللي غلطت فيهم", "Final paper": "ورقة فاينال", "Sheet by sheet": "شيت شيت", "Start again": "ابدأ من الأول",
+    "All the sheets shuffled, new questions first": "كل الشيتات متلخبطة، والأسئلة الجديدة الأول",
+    "The questions from the tutor’s final revision sheets, with the reason for each answer.": "أسئلة شيتات مراجعة الفاينال بتاعة المعيد، ومع كل إجابة سببها.",
     "Practise": "اتمرّن", "Exam": "امتحان", "My mistakes": "غلطاتي", "All courses": "كل المواد", "All lectures": "كل المحاضرات", "Home": "الرئيسية",
     "Start": "ابدأ", "Continue": "كمّل", "Open": "افتح", "Next": "اللي بعده", "Finish": "خلّص", "Close": "اقفل", "Done": "تمام", "Check": "صحّح", "Save": "احفظ", "Clear": "امسح", "Read": "اقرا",
     "Flag": "علّم عليه", "Flagged": "متعلّم عليه", "Show the choices": "ورّيني الاختيارات", "Show answer": "ورّيني الإجابة", "Show the answer": "ورّيني الإجابة", "Skip": "عدّي",
@@ -508,6 +512,8 @@
   var STW = {"Not started": "لسه ما بدأتش", "Begun": "بدأت فيها", "Most of it met": "قابلت أغلبها", "All met": "قابلتها كلها", "Held": "ثابتة معاك", "Notes only": "شرح بس"};
   function nLetters(n) { return +n >= 3 && +n <= 10 ? "حروف" : "حرف"; }
   var UIR = [
+    [/^(\d+) of (\d+) answered$/, "جاوبت $1 من $2"], [/^(\d+) questions?$/, function (t, n) { return cnt(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤال"); }], [/^(\d+) questions? to get right$/, function (t, n) { return cnt(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤال") + " محتاجين يتظبطوا"; }],
+    [/^(\d+) questions, no help, marked at the end$/, "$1 سؤال، من غير مساعدة، والتصحيح في الآخر"],
     [/^(\d+) of (\d+)$/, "$1 من $2"], [/^Right (\d+)\. Not yet (\d+)\.$/, "صح $1. لسه $2."], [/^Not yet\. The answer: ([\s\S]+)$/, "لسه. الإجابة: $1"], [/^Accepted\. Spelled: ([\s\S]+)$/, "مقبولة. بتتكتب: $1"], [/^Your answer: ([\s\S]+)$/, "إجابتك: $1"], [/^The answer:$/, "الإجابة:"],
     [/^Start (\d+) questions?$/, function (t, n) { return "ابدأ " + cnt(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤال"); }], [/^Try (ten|them) now$/, "جرّبهم دلوقتي"], [/^Year (\d)$/, "سنة $1"],
     [/^You named (\d+) of (\d+) key points\.$/, "قلت $1 من $2 نقط أساسية."], [/^You first met this on (.+)\. Still yours\.$/, "أول مرة قابلتها كانت $1. ولسه معاك."], [/^(.+): complete\.$/, "$1: خلصت."], [/^Today’s set is complete\.$/, "مجموعة النهارده خلصت."],
@@ -617,6 +623,7 @@
     if (h[0] === "go") return resume();
     if (h[0] === "one" && h[1]) return showOne(h[1], dec(h[2] || ""));
     if (h[0] === "find") return showSearch(dec(h[1] || "") || "");
+    if (h[0] === "final") return showFinals();
     if (h[0] === "electives") return showElectives();
     if (h[0] === "xp") return catalog().then(showXP);
     if (h[0] === "today" || h[0] === "warmup") return showToday();
@@ -634,6 +641,8 @@
     else if (NOSAVE) html += '<p class="note">This browser is not keeping your progress. Open Ders in your normal browser window to keep it.</p>';
     if (S.moved) { html += '<p class="note">Ders has been rebuilt. Every year, course and lecture is where it was, and everything you did is still yours.</p>'; delete S.moved; save(); }
     html += '<h1>' + (away ? "Still with you" : used ? "Carry on" : "Start with one question") + '</h1><div id="hold"></div><div id="first"></div><div id="nextact"></div>';
+    var fq = y.courses.map(function (c) { return CAT.find(function (k) { return k.id === c[0] && k.final; }); }).filter(Boolean);
+    if (fq.length) html += '<div class="next"><span><b>Final practice</b><small>' + fq.map(function (c) { return esc(c.name); }).join(", ") + ' · <span>' + fq.reduce(function (t, c) { return t + c.final; }, 0) + ' questions</span></small></span><a class="btn" href="#final">Open</a></div>';
     html += '<h2>Your year</h2><div class="chips">' + Y.map(function (x) {
       return '<button class="chip" data-year="' + x.n + '" aria-pressed="' + (x.n === y.n) + '">Year ' + x.n + '</button>';
     }).join("") + '</div>';
@@ -768,8 +777,8 @@
       if (!items.length) { S.cur = null; save(); location.hash = "#home"; return; }     // nothing of it can be found: the card goes
       if (items.length === c.ids.length) (c.rp || []).forEach(function (k) { if (items[k]) items[k] = twin(items[k]); });
       var C = mixed ? multi(list) : list[0];
-      sit(C, items, {name: c.name, say: c.say, lec: c.lec, exam: c.exam, today: c.today, link: c.link, sk: c.sk, bf: c.bf, i: Math.min(c.i, items.length), log: (c.log || []).map(function (x) { var p = by[x[0]]; if (!p) return null; var q = items.find(function (it) { return it.id === x[0] && !it._again === !x[4]; }) || items.find(function (it) { return it.id === x[0]; }) || p[0]; if (x[3]) { q._shown = x[3][0]; q._ask = x[3][1]; q._ans = x[3][2]; } return [q, x[1], x[2]]; }).filter(Boolean),
-        back: function () { location.hash = mixed ? "#home" : "#c/" + list[0].id + (c.exam ? "/exam" : "/learn"); }});
+      sit(C, items, {name: c.name, say: c.say, lec: c.lec, exam: c.exam, fin: c.fin, today: c.today, link: c.link, sk: c.sk, bf: c.bf, i: Math.min(c.i, items.length), log: (c.log || []).map(function (x) { var p = by[x[0]]; if (!p) return null; var q = items.find(function (it) { return it.id === x[0] && !it._again === !x[4]; }) || items.find(function (it) { return it.id === x[0]; }) || p[0]; if (x[3]) { q._shown = x[3][0]; q._ask = x[3][1]; q._ans = x[3][2]; } return [q, x[1], x[2]]; }).filter(Boolean),
+        back: function () { location.hash = mixed ? "#home" : "#c/" + list[0].id + (c.fin ? "/practise/~final" : c.exam ? "/exam" : "/learn"); }});
     }, function () { location.hash = "#home"; });
   }
   function twin(it) { var o = {}; for (var k in it) o[k] = it[k]; o._again = 1; return o; }   // a missed piece asked once more in the same sitting
@@ -935,13 +944,15 @@
     return a.concat(b, c).slice(0, n);
   }
   function practiseTab(C, P, lec) {
+    var sub = C.final ? '<nav class="tabs sub"><a class="tab" href="#c/' + C.id + '/practise" aria-selected="' + (lec !== "~final") + '">By lecture</a><a class="tab" href="#c/' + C.id + '/practise/~final" aria-selected="' + (lec === "~final") + '">Final practice</a></nav>' : "";
+    if (lec === "~final") return C.final ? finalTab(C, P, sub) : goTo("#c/" + C.id + "/practise");
     if (lec) return openSet(C.id, lec);
     var st = stats(C), N = nextLec(C, st), pickL = [], pickT = "all";
     function pool() { return C.items.filter(function (it) { return (!pickL.length || pickL.indexOf(it.lec) >= 0) && (pickT === "all" || it.t === pickT); }); }
     function draw(open) {
       var have = {}; C.items.forEach(function (it) { have[it.t] = 1; }); have.term = 1;
       var n = pickT === "term" ? 10 : pool().length, set = N ? setFor(C, N) : null;
-      P.innerHTML = (set ? '<div class="next"><span><b>' + esc(set.name) + '</b><small>' + esc(set.say) + '</small></span><a class="btn" href="#s/' + C.id + '/' + encodeURIComponent(N.id) + '">Start</a></div>' : '<p class="note">Every lecture here has been opened. What you hold keeps coming back in Today’s set, and you can choose any lecture below.</p><div class="next"><span><b>Today’s set</b><small>Brought back, spaced out</small></span><a class="btn" href="#today">Open</a></div>') +
+      P.innerHTML = sub + (set ? '<div class="next"><span><b>' + esc(set.name) + '</b><small>' + esc(set.say) + '</small></span><a class="btn" href="#s/' + C.id + '/' + encodeURIComponent(N.id) + '">Start</a></div>' : '<p class="note">Every lecture here has been opened. What you hold keeps coming back in Today’s set, and you can choose any lecture below.</p><div class="next"><span><b>Today’s set</b><small>Brought back, spaced out</small></span><a class="btn" href="#today">Open</a></div>') +
         '<details class="own"' + (open ? " open" : "") + '><summary>Choose a set yourself</summary><h2>Lectures</h2><div class="chips"><button class="chip" data-l="" aria-pressed="' + !pickL.length + '">All</button>' +
         C.lectures.map(function (L) { return '<button class="chip" data-l="' + esc(L.id) + '" aria-pressed="' + (pickL.indexOf(L.id) >= 0) + '">' + esc(L.name) + '</button>'; }).join("") +
         '</div><h2>Question type</h2><div class="chips">' + TYPES.filter(function (t) { return t[0] === "all" || have[t[0]]; }).map(function (t) {
@@ -956,6 +967,56 @@
       };
     }
     draw(false);
+  }
+  // Final practice: the tutor's own question sheets for the final, each in its own order, picked up where it was left.
+  // S.fp keeps the last answer to each of these questions (1 right, 0 not yet), apart from the lecture record.
+  function sheetItems(C, id) {
+    var out = []; C.items.forEach(function (it) { (it.fin || []).forEach(function (t) { t = t.split(":"); if (t[0] === id) out.push([+t[1], it]); }); });
+    return out.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }).filter(function (it, k, a) { return a.indexOf(it) === k; });
+  }
+  function finalTab(C, P, sub) {
+    var all = C.items.filter(function (it) { return it.fin; }), url = "#c/" + C.id + "/practise/~final", back = function () { goTo(url); };
+    function met(it) { return S.fp[it.id] !== undefined; }
+    function size() { return S.fn === 0 ? 1e4 : S.fn || 20; }
+    var paper = all.filter(function (it) { return it.t === "mcq" || it.t === "tf" || it.t === "tf1"; });
+    function run(x) {
+      var list = sheetItems(C, x.id), left = list.filter(function (it) { return !met(it); });
+      if (!left.length) { list.forEach(function (it) { delete S.fp[it.id]; }); save(); left = list; }
+      sit(C, left.slice(0, size()), {name: x.name, say: C.name, fin: 1, back: back, more: left.length > size() ? function () { run(x); } : null});
+    }
+    function mixed() {
+      var fresh = shuffle(all.filter(function (it) { return !met(it); })), old = shuffle(all.filter(met));
+      sit(C, fresh.concat(old).slice(0, size()), {name: "Mixed practice", say: C.name, fin: 1, back: back, more: fresh.length > size() ? mixed : null});
+    }
+    function missedOnes() { return all.filter(function (it) { return S.fp[it.id] === 0; }); }
+    function draw() {
+      var done = all.filter(met).length, right = all.filter(function (it) { return S.fp[it.id] === 1; }).length, ms = missedOnes().length;
+      P.innerHTML = sub + '<p class="lead">The questions from the tutor’s final revision sheets, with the reason for each answer.</p>' +
+        '<div class="card fp"><b>' + done + ' of ' + all.length + ' answered</b><br><small>Right ' + right + '. Not yet ' + ms + '.</small><div class="xpbar"><span style="width:' + Math.round(100 * done / all.length) + '%"></span></div></div>' +
+        '<h2>Questions in one go</h2><div class="chips">' + [10, 20, 50, 0].map(function (n) { return '<button class="chip" data-n="' + n + '" aria-pressed="' + ((S.fn === undefined ? 20 : S.fn) === n) + '">' + (n || "All") + '</button>'; }).join("") + '</div>' +
+        '<div class="list fpl"><button class="row" data-x="mix"><span><b>Mixed practice</b><br><small>All the sheets shuffled, new questions first</small></span><span class="pill">Start</span></button>' +
+        (ms ? '<button class="row" data-x="miss"><span><b>The ones you missed</b><br><small>' + ms + (ms === 1 ? ' question' : ' questions') + ' to get right</small></span><span class="pill">Start</span></button>' : "") +
+        (paper.length >= 20 ? '<button class="row" data-x="paper"><span><b>Final paper</b><br><small>' + Math.min(40, paper.length) + ' questions, no help, marked at the end</small></span><span class="pill">Start</span></button>' : "") + '</div>' +
+        '<h2>Sheet by sheet</h2><div class="list">' + C.final.map(function (x) {
+          var l = sheetItems(C, x.id), d = l.filter(met).length;
+          return '<button class="row" data-s="' + esc(x.id) + '"><span><b>' + esc(x.name) + '</b><br><small><span>' + esc(x.say) + '</span> · <span>' + d + ' of ' + l.length + '</span></small></span><span class="pill">' + (!d ? "Start" : d < l.length ? "Continue" : "Start again") + '</span></button>';
+        }).join("") + '</div>';
+      P.querySelectorAll("[data-n]").forEach(function (b) { b.onclick = function () { S.fn = +b.dataset.n; save(); draw(); uiFill(); }; });
+      P.querySelectorAll("[data-s]").forEach(function (b) { b.onclick = function () { run(C.final.filter(function (x) { return x.id === b.dataset.s; })[0]); }; });
+      P.querySelector('[data-x="mix"]').onclick = mixed;
+      var m = P.querySelector('[data-x="miss"]'); if (m) m.onclick = function () { sit(C, shuffle(missedOnes()).slice(0, size()), {name: "The ones you missed", say: C.name, fin: 1, back: back}); };
+      var pp = P.querySelector('[data-x="paper"]'); if (pp) pp.onclick = function () { sit(C, shuffle(paper).slice(0, 40), {name: "Final paper", say: C.name, exam: 1, fin: 1, back: back}); };
+    }
+    draw();
+  }
+  // Every course that has final sheets, on one page, the student's own year first.
+  function showFinals() {
+    var rows = window.YEARS.map(function (y) {
+      var cs = y.courses.map(function (c) { return CAT.find(function (k) { return k.id === c[0] && k.final; }); }).filter(Boolean);
+      return cs.length ? [y.n, '<h2>Year ' + y.n + '</h2><div class="list">' + cs.map(function (c) {
+        return '<a class="row" href="#c/' + c.id + '/practise/~final"><span class="mark" style="background:' + style(c.id).c + '">' + esc(style(c.id).k) + '</span><span style="flex:1"><b>' + esc(c.name) + '</b><br><small>' + c.final + ' questions</small></span><span class="pill">Open</span></a>'; }).join("") + '</div>'] : null;
+    }).filter(Boolean).sort(function (a, b) { return (b[0] === S.year) - (a[0] === S.year); });
+    V.innerHTML = '<a href="#home" class="pill">Home</a><h1>Final practice</h1><p class="lead">The questions from the tutor’s final revision sheets, with the reason for each answer.</p>' + rows.map(function (r) { return r[1]; }).join("");
   }
   // Terms: the Egyptian meaning is shown, the English term is typed. Recall is the tested part (Gates 1917); the direction is ours.
   function terms(C, lecs) {
@@ -1032,7 +1093,7 @@
     function keep() {
       if (o.guest || o.nosave) return;
       S.cur = {c: C.id, cs: items.map(function (it) { return (it._c || C).id; }), ids: items.map(function (it) { return it.id; }), i: i,
-        log: log.map(function (x) { return [x[0].id, x[1], x[2], [x[0]._shown, x[0]._ask, x[0]._ans], x[0]._again ? 1 : 0]; }), exam: !!o.exam, today: !!o.today, name: o.name || "", say: o.say || "", lec: o.lec || "",
+        log: log.map(function (x) { return [x[0].id, x[1], x[2], [x[0]._shown, x[0]._ask, x[0]._ans], x[0]._again ? 1 : 0]; }), exam: !!o.exam, fin: o.fin ? 1 : 0, today: !!o.today, name: o.name || "", say: o.say || "", lec: o.lec || "",
         rp: items.map(function (it, k) { return it._again ? k : -1; }).filter(function (k) { return k >= 0; }), sk: sk, bf: before, link: o.link ? 1 : 0}; save();
     }
     function out() { document.body.classList.remove("sitting"); (o.back || function () { location.hash = "#home"; })(); }
@@ -1058,6 +1119,7 @@
         if (o.exam && Date.now() - born < 350) return;          // a second tap meant for the last question
         if (o.exam && how === "skip" && sk.indexOf(it.id) < 0) { sk.push(it.id); items.push(items.splice(i, 1)[0]); return next(); }   // first Skip: to the end of the paper, once
         if (fired) return; fired = true;                       // one answer per card, whatever is tapped
+        if (it.fin && ok !== null && !o.guest && !it._again) S.fp[it.id] = ok ? 1 : 0;      // where she stands on the tutor's final sheets
         var g = ok !== null && !o.guest && !it._again ? mark(it.id, ok, given === undefined, (it._c || C).id) : "";   // its return in the sitting is not marked again: it stays due tomorrow
         log.push([it, ok, given]); i++;
         if (o.exam) return next();
@@ -1066,7 +1128,7 @@
         if (ok === false && !o.guest && S.r[it.id] && S.r[it.id][1] >= 3) card.insertAdjacentHTML("beforeend", '<p class="think">Here it is. It will come back to you.</p>');
         if (ok === false && own && it.t !== "case" && !it._again && !again[it.id] && backs < 3) { again[it.id] = 1; backs++; items.splice(Math.min(i + 2, items.length), 0, twin(it)); }   // once more, three places on
         egLine(C, it, card, true);
-        if (miss >= 2 && own) {          // after two slips, something already held, and it is said
+        if (miss >= 2 && own && !o.fin) {          // after two slips, something already held, and it is said
           var k, mv = null;
           for (k = i; k < items.length; k++) if (held(items[k]) >= 1 && !items[k]._again) { mv = items.splice(k, 1)[0]; break; }
           if (!mv && !o.nosave) mv = shuffle(C.items.filter(function (x) { return held(x) >= 2 && x.t !== "case" && !items.some(function (y) { return y.id === x.id; }); }))[0] || null;
@@ -1094,7 +1156,7 @@
       var kept = right.map(function (x) { var w = rightOf(x[0]); return x[0].t === "tf" || x[0].t === "tf1" || x[0].t === "case" || !w || w.length > 70 ? "" : w; }).filter(Boolean).filter(function (w, k, a) { return a.indexOf(w) === k; }).slice(0, 4);
       var byL = {}; marked.forEach(function (x) { var b = byL[x[0].lec] = byL[x[0].lec] || [0, 0]; b[1]++; if (x[1]) b[0]++; });
       var nextUp = "", N = null, same = false, opened = false;
-      if (!C._multi && !o.guest && !o.exam) {
+      if (!C._multi && !o.guest && !o.exam && !o.fin) {
         var st = stats(C); N = o.lec && st[o.lec] && !st[o.lec].done && !o.exam ? C.lectures.find(function (l) { return l.id === o.lec; }) : nextLec(C, st); same = !!(N && N.id === o.lec);
         if (before && o.lec && st[o.lec]) { var now = st[o.lec]; opened = (!before.done && now.done) || (!before.all && now.n > 0 && now.met >= now.n); }
         if (N) { var op = C.items.filter(function (it) { return it.lec === N.id && !S.r[it.id] && (it.t === "mcq" || it.t === "tf1"); })[0];
@@ -1121,10 +1183,12 @@
         (bku ? '<div class="next"><span><b>Your progress lives on this phone only. Save a copy.</b></span><button class="btn ghost" id="bku">Save a copy</button></div><p class="lead" id="bkm" role="status"></p>' : "") +
         (!C._multi && !o.guest && !notyet.length && five.length >= 3 ? '<div class="next"><span><b>Quiz a friend</b><small>Five from this set, on this phone' + (FRAMED ? "" : " or by link") + '. Nobody is scored against anybody.</small></span><button class="btn ghost" id="fr">Hand over</button></div>' + (FRAMED ? "" : '<p><button class="tbtn" id="frl">Send them as a link</button> <small id="frm" role="status"></small></p>') : "") +
         (cs ? '<div class="actions"><button class="btn ghost wide" id="mc">One more case</button></div>' : "") +
+        (o.more ? '<div class="actions"><button class="btn ghost wide" id="mo">The next questions</button></div>' : "") +
         '<div class="dock"><button class="btn ghost" id="bk">Done</button>' + (o.link ? '<a class="btn" href="#c/' + C.id + '/learn">See this course</a>' : notyet.length ? '<button class="btn" id="ag">Try these again</button>' : N && !o.exam ? '<button class="btn" id="ag">' + (same ? "Continue" : "Start the next") + '</button>' : "") + '</div>';
       V.querySelector("#bk").onclick = out;
+      var mo = V.querySelector("#mo"); if (mo) mo.onclick = o.more;
       var ag = V.querySelector("#ag"); if (ag) ag.onclick = function () {
-        if (notyet.length) return sit(C, shuffle(notyet.map(function (x) { return x[0]; })), {name: "Once more", say: "The ones not yet", back: o.back, guest: o.guest, nosave: o.nosave, lec: o.lec});
+        if (notyet.length) return sit(C, shuffle(notyet.map(function (x) { return x[0]; })), {name: "Once more", say: "The ones not yet", back: o.back, guest: o.guest, nosave: o.nosave, lec: o.lec, fin: o.fin, more: o.more});
         if (location.hash === "#s/" + C.id + "/" + encodeURIComponent(N.id)) openSet(C.id, N.id); else location.hash = "#s/" + C.id + "/" + encodeURIComponent(N.id);
       };
       var mc = V.querySelector("#mc"); if (mc) mc.onclick = function () { sit(C, [cs], {name: "One more case", say: lecName(C, cs.lec), back: o.back, lec: o.lec}); };
@@ -1146,10 +1210,11 @@
   }
   // The reason lines of a review card: every reason, explanation, fact and note in its own span (its Egyptian attaches under
   // it), and the labels apart from them (fifth pass, C2).
+  function tf1Why(it) { return (it.fix ? enSpan(it.fix) : "") + (it.ex && it.ex !== it.fix ? (it.fix ? " " : "") + enSpan(it.ex) : ""); }      // the corrected statement, then the reason where there is one
   function whyHtml(it, given) {
     if (it.t === "mcq") { var k = it.o.indexOf(given), w = k >= 0 && (it.why || [])[k]; return (w ? '<span class="lbl">Why not “' + esc(given) + '”:</span>' + enSpan(w) : "") + (it.ex ? enSpan(it.ex) : ""); }
     if (it.t === "tf") return '<span class="lbl">The true statement:</span>' + enSpan(it.T);
-    if (it.t === "tf1") return it.fix ? enSpan(it.fix) : "";
+    if (it.t === "tf1") return tf1Why(it);
     if (it.t === "blank") return esc(it.text.replace(/\{\{([^}|]+)[^}]*\}\}/g, "$1")) + (it.note ? enSpan(it.note) : "");
     if (it.t === "pic") return (it.facts || []).map(function (f) { return enSpan(f); }).join("");
     return "";
@@ -1262,7 +1327,7 @@
           var ok = (b.dataset.v === "1") === truth, said = b.dataset.v === "1" ? "True" : "False"; if (exam) return cb(ok, said);
           var hp = el.querySelector(".help"); if (hp) hp.remove(); var hl0 = el.querySelector(".hintl"); if (hl0) hl0.remove();
           lock(el, function (x) { return (x.dataset.v === "1") === truth; }, b);
-          var body = it.t === "tf1" ? esc(it.fix || "") : !truth ? tfVersion("The true version:", it.F, it.T) : !ok ? tfVersion("A false version would say:", it.T, it.F) : "";
+          var body = it.t === "tf1" ? tf1Why(it) : !truth ? tfVersion("The true version:", it.F, it.T) : !ok ? tfVersion("A false version would say:", it.T, it.F) : "";
           el.insertAdjacentHTML("beforeend", '<div class="explain"><b>' + (ok ? "Right. " : "Not yet. ") + (truth ? "It is true." : "It is false.") + '</b>' + body + '</div>');
           cb(ok, said);
         };
@@ -1277,7 +1342,7 @@
         el.querySelector(".rvl").onclick = function () {
           el.querySelector(".help").remove(); var hl = el.querySelector(".hintl"); if (hl) hl.remove();
           lock(el, function (x) { return (x.dataset.v === "1") === truth; }, null);
-          var body = it.t === "tf1" ? esc(it.fix || "") : !truth ? tfVersion("The true version:", it.F, it.T) : "";
+          var body = it.t === "tf1" ? tf1Why(it) : !truth ? tfVersion("The true version:", it.F, it.T) : "";
           el.insertAdjacentHTML("beforeend", '<div class="explain"><b>' + (truth ? "It is true." : "It is false.") + '</b>' + body + '</div>');
           cb(false, "");
         };
