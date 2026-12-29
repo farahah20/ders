@@ -359,63 +359,71 @@
   "id": "physio",
   "name": "General Physiology",
   "counts": {
-   "mcq": 315,
+   "mcq": 615,
    "tf": 220,
    "card": 66,
-   "case": 11,
+   "case": 13,
    "blank": 280,
    "pic": 32,
-   "recall": 60,
-   "tf1": 14
+   "recall": 72,
+   "tf1": 81
   },
+  "final": 434,
   "lectures": [
    {
     "id": "L1",
     "name": "Introduction and properties of cardiac muscle",
     "kind": "theory",
-    "n": 88,
+    "n": 122,
     "learn": true
    },
    {
     "id": "L2",
     "name": "Rhythmicity",
     "kind": "theory",
-    "n": 89,
+    "n": 115,
     "learn": true
    },
    {
     "id": "L3",
     "name": "Cardiac output",
     "kind": "theory",
-    "n": 80,
+    "n": 108,
     "learn": true
    },
    {
     "id": "L4",
     "name": "Blood Pressure",
     "kind": "theory",
-    "n": 163,
+    "n": 236,
     "learn": true
    },
    {
     "id": "L5",
     "name": "Pituitary Gland",
     "kind": "theory",
-    "n": 112,
+    "n": 169,
     "learn": true
    },
    {
     "id": "L6",
     "name": "Thyroid Gland",
     "kind": "theory",
-    "n": 87,
+    "n": 147,
     "learn": true
    },
    {
     "id": "L7",
     "name": "Calcium homeostasis",
     "kind": "theory",
-    "n": 123,
+    "n": 153,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Adrenal Gland and Pancreas",
+    "kind": "theory",
+    "n": 73,
     "learn": true
    },
    {

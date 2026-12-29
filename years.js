@@ -115,7 +115,7 @@ window.FINALS = [];
 window.EXAM_FORMAT = {
   patho: "Final: multiple choice, plus two written questions of 5 marks each (a comparison table to complete, then enumerate or complete). The oral is held with the final. Practical: pictures of slides and specimens.",
   anat: "Final: multiple choice (single best answer, matching and cases), plus written questions on topics the department names beforehand.",
-  physio: "Final: multiple choice, plus written questions; the lecturer named the lectures each written question comes from.",
+  physio: "Final: multiple choice, plus written questions. This term the written part comes from the Pituitary lecture and from the regulation part of Blood pressure. Students expect the oral as a true or false sheet in the same sitting.",
   oralbio: "Practical: 25 marks, multiple choice on pictures (pictures from outside the slides are possible). The final has a written part and an oral.",
   micro: "Practical: multiple choice on pictures, out of 25. Final: multiple choice and written.",
   dmat: "Coursework quizzes, a practical station exam (OSPE) and a final with a written part.",
