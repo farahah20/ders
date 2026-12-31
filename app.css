@@ -268,3 +268,17 @@ html[dir=rtl] .xp,html[dir=rtl] .mark{direction:ltr}
 .opt:not(.done):focus-visible{border-color:var(--act);box-shadow:inset 0 0 0 1px var(--act)}
 .keys{display:none}
 @media (hover:hover) and (pointer:fine){.keys{display:block}}
+
+/* The lecture behind an answer, laid over the question. */
+.lecv{position:fixed;inset:0;z-index:8;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);-webkit-overflow-scrolling:touch}
+.lvtop{position:sticky;top:0;z-index:2;padding:6px 16px 8px;padding-top:calc(6px + env(safe-area-inset-top));background:var(--bg);border-bottom:1px solid var(--line)}
+.lvbar{display:flex;justify-content:space-between;gap:8px;max-width:648px;margin:0 auto}
+.lvn{max-width:648px;margin:6px auto 0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.lvin{max-width:680px;margin:0 auto;padding:4px 16px 80px}
+body.reading{overflow:hidden}
+.learn .sref.lvat{background:var(--act);color:var(--onact)}
+.learn .lvat-line{background:var(--sunk);box-shadow:-6px 0 0 var(--sunk),-9px 0 0 var(--act)}
+.learn.ar .lvat-line{box-shadow:6px 0 0 var(--sunk),9px 0 0 var(--act)}
+body.eg .lvn{direction:rtl;text-align:right}
+.lvart{scroll-margin-top:90px}
+.repl.two{display:flex;flex-wrap:wrap;gap:4px 20px}

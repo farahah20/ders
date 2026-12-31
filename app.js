@@ -335,6 +335,7 @@
   }
   document.addEventListener("click", function (e) {
     if (e.target.tagName === "IMG" && e.target.closest && e.target.closest(".q,.rev,.learn") && !e.target.closest(".zoom")) { zoom(e.target); return; }
+    var lb = e.target.closest && e.target.closest(".seel"); if (lb) { seeLecture(lb); return; }
     var rb = e.target.closest && e.target.closest(".rep"); if (rb) { report(rb); return; }
     var sb = e.target.closest && e.target.closest(".say");
     if (sb) { if (sb.dataset.w) { e.preventDefault(); say(sb.dataset.w, sb); } return; }
@@ -442,7 +443,8 @@
     "Practise": "اتمرّن", "Exam": "امتحان", "My mistakes": "غلطاتي", "All courses": "كل المواد", "All lectures": "كل المحاضرات", "Home": "الرئيسية",
     "Start": "ابدأ", "Continue": "كمّل", "Open": "افتح", "Next": "اللي بعده", "Finish": "خلّص", "Close": "اقفل", "Done": "تمام", "Check": "صحّح", "Save": "احفظ", "Clear": "امسح", "Read": "اقرا",
     "Flag": "علّم عليه", "Flagged": "متعلّم عليه", "Show the choices": "ورّيني الاختيارات", "Show answer": "ورّيني الإجابة", "Show the answer": "ورّيني الإجابة", "Skip": "عدّي",
-    "Keyboard: ↑ ↓ to choose, Enter to check, Enter again for the next.": "بالكيبورد: ↑ ↓ تختار، Enter تصحّح، وEnter تاني للسؤال اللي بعده.", "Keyboard: ↑ ↓ to choose, Enter to answer.": "بالكيبورد: ↑ ↓ تختار، Enter تجاوب.", "Answer in your head first.": "جاوب في دماغك الأول.", "Right.": "صح.", "Why": "ليه", "Why not the others": "ليه الباقي لأ", "True": "True · صح", "False": "False · غلط",
+    "Keyboard: ↑ ↓ to choose, Enter to check, Enter again for the next.": "بالكيبورد: ↑ ↓ تختار، Enter تصحّح، وEnter تاني للسؤال اللي بعده.", "See it in the lecture": "شوفها في المحاضرة", "Back to the question": "ارجع للسؤال", "Back to the list": "ارجع للقايمة", "The lecture": "المحاضرة", "Back to English": "رجّعه إنجليزي",
+    "Your question comes from this part.": "السؤال ده جاي من الجزء ده.", "We could not find the exact place, so here is the whole lecture.": "ما لقيناش المكان بالظبط، فدي المحاضرة كلها.", "The explained notes for this lecture are being written.": "شرح المحاضرة دي لسه بيتكتب.", "Keyboard: ↑ ↓ to choose, Enter to answer.": "بالكيبورد: ↑ ↓ تختار، Enter تجاوب.", "Answer in your head first.": "جاوب في دماغك الأول.", "Right.": "صح.", "Why": "ليه", "Why not the others": "ليه الباقي لأ", "True": "True · صح", "False": "False · غلط",
     "Not yet": "لسه", "I had it": "كنت عارفها", "Try these again": "جرّب دول تاني", "Start the next": "ابدأ اللي بعده", "Hand over": "ادّي الموبايل", "Send them as a link": "ابعتهم لينك",
     "Start with one question": "ابدأ بسؤال واحد", "Carry on": "كمّل", "Still with you": "لسه معاك", "Starting": "في البداية", "Building": "بتبني", "Steady": "ماشي كويس", "Strong": "قوي", "Exam ready": "جاهز للامتحان", "Your year": "سنتك", "Today’s set": "مجموعة النهارده", "Next": "اللي بعده",
     "Pick up where you stopped": "كمّل من مكان ما وقفت", "What you met before, brought back, with a few new ones.": "اللي قابلته قبل كده راجعلك، ومعاه كام سؤال جديد.",
@@ -512,6 +514,7 @@
   var STW = {"Not started": "لسه ما بدأتش", "Begun": "بدأت فيها", "Most of it met": "قابلت أغلبها", "All met": "قابلتها كلها", "Held": "ثابتة معاك", "Notes only": "شرح بس"};
   function nLetters(n) { return +n >= 3 && +n <= 10 ? "حروف" : "حرف"; }
   var UIR = [
+    [/^The slide is marked below \((.+)\)\.$/, "السلايد متعلّم عليها تحت ($1)."],
     [/^(\d+) of (\d+) answered$/, "جاوبت $1 من $2"], [/^(\d+) questions?$/, function (t, n) { return cnt(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤال"); }], [/^(\d+) questions? to get right$/, function (t, n) { return cnt(n, "سؤال واحد", "سؤالين", "أسئلة", "سؤال") + " محتاجين يتظبطوا"; }],
     [/^(\d+) questions, no help, marked at the end$/, "$1 سؤال، من غير مساعدة، والتصحيح في الآخر"],
     [/^(\d+) of (\d+)$/, "$1 من $2"], [/^Right (\d+)\. Not yet (\d+)\.$/, "صح $1. لسه $2."], [/^Not yet\. The answer: ([\s\S]+)$/, "لسه. الإجابة: $1"], [/^Accepted\. Spelled: ([\s\S]+)$/, "مقبولة. بتتكتب: $1"], [/^Your answer: ([\s\S]+)$/, "إجابتك: $1"], [/^The answer:$/, "الإجابة:"],
@@ -614,7 +617,7 @@
   function route() {
     xpChip();
     var h = (location.hash || "#home").slice(1).split("/");
-    window.scrollTo(0, 0); pop.hidden = true; document.body.classList.remove("sitting");
+    window.scrollTo(0, 0); pop.hidden = true; document.body.classList.remove("sitting"); shutLecture(true);
     var zz = document.querySelector(".zoom .zx"); if (zz) zz.click();      // a picture left open closes with the page
     function dec(x) { try { return x && decodeURIComponent(x); } catch (e) { return x; } }
     if (h[0] === "c" && h[1]) return showCourse(h[1], h[2] || "learn", dec(h[3]));
@@ -1137,6 +1140,7 @@
           if (mv) { items.splice(i, 0, mv); easy = mv; }
           miss = 0;
         }
+        if (own && it.t !== "term") seeUnder(card);
         if (own) card.insertAdjacentHTML("beforeend", '<p class="repl"><button class="linkb rep" type="button">Report a mistake</button></p>');
         keep();
         var a = document.createElement("div"); a.className = "dock";
@@ -1241,20 +1245,95 @@
     before.insertAdjacentHTML("beforebegin", '<p class="hint hintl">It starts: “' + esc(w.slice(0, n).join(" ")) + (w.length > n ? " …" : "") + '”</p>');
   }
   var REP = '<p class="repl"><button class="linkb rep" type="button">Report a mistake</button></p>';
+  var SEE = '<p class="repl"><button class="tbtn seel" type="button">See it in the lecture</button></p>';
+  var TWO = '<p class="repl two"><button class="linkb seel" type="button">See it in the lecture</button><button class="linkb rep" type="button">Report a mistake</button></p>';      // on a list of cards: one line
+  // Under the reason, before "Why not the others".
+  function seeUnder(card) { var o = card.querySelector("details.own"), e = card.querySelectorAll(".explain"), l = e[e.length - 1]; if (o) o.insertAdjacentHTML("beforebegin", SEE); else if (l) l.insertAdjacentHTML("afterend", SEE); else card.insertAdjacentHTML("beforeend", SEE); }
   function review(C, it, ok, given) {
     var q = stemOf(it) || (it.t === "term" ? it.m : "");
     var D = it._c || C, l = String(it.lec).split("/").pop(); ITEMS[it.id] = it;
     var top = '<div class="rev tw ' + (ok ? "ok" : "notyet") + '" data-aid="' + esc(it.id) + '" data-cid="' + esc(D.id) + '"><small><span class="rh">' + (ok ? "Right" : "Not yet") + '</span> · ' + esc(lecName(D, l)) + (it.src ? " · " + esc(it.src) : "") + '</small>' +
       (it.img ? '<img src="' + esc(it.img) + '" alt="Picture from the practical files">' : "");     // a picture question is read with its picture (C3)
     if (it.t === "case") return top + '<p class="rq">' + esc(it.title) + '</p><p class="rw">' + esc(it.story) + '</p>' +
-      it.steps.map(function (s) { return '<p class="rw">' + esc(s[0]) + '<br><b>' + esc(s[1]) + '</b><br>' + esc(s[3]) + '</p>'; }).join("") + REP + '</div>';
+      it.steps.map(function (s) { return '<p class="rw">' + esc(s[0]) + '<br><b>' + esc(s[1]) + '</b><br>' + esc(s[3]) + '</p>'; }).join("") + TWO + '</div>';
     var wh = whyHtml(it, given), why = it.t === "tf" && it._shown && it._shown === it.F ? '<p class="rw">' + tfVersion("The true version:", it.F, it.T) + '</p>' : wh ? '<p class="rw">' + wh + '</p>' : "";
     return top + '<p class="rq"' + (it.t === "term" ? ' dir="rtl" lang="ar-EG"' : "") + '>' + esc(q) + '</p>' +
       (given != null && given !== "" && !ok ? '<p class="ra">Your answer: ' + esc(given) + '</p>' : "") +
-      '<p class="rr">The answer: <b>' + esc(rightOf(it)) + '</b></p>' + why + REP + '</div>';
+      '<p class="rr">The answer: <b>' + esc(rightOf(it)) + '</b></p>' + why + TWO + '</div>';
   }
   function meta(C, it) { var D = it._c || C, l = String(it.lec).split("/").pop(); return '<div class="meta"><span>' + esc((C._multi ? D.name + " · " : "") + lecName(D, l)) + '</span><span>' + esc(it.src || "") + '</span></div>'; }
   function explain(title, body) { return body ? '<div class="explain"><b>' + esc(title) + '</b>' + esc(body) + '</div>' : ""; }
+  // The lecture behind an answer, laid over the sitting so the way back is the same card, untouched.
+  // The place is only ever one the data names: the item's own part (it.top is the id of a chapter of the notes, or the title of
+  // one), then, inside that chapter, the slide mark that carries the item's own source. Where the data names none, it says so.
+  function slideRef(s) {          // "Lec 1 slide 4–5" -> {p: "lec 1 slide", a: 4, b: 5}
+    var m = /^(.*?)(\d+)(?:\s*[-–]\s*(\d+))?$/.exec(String(s || "").replace(/\s+/g, " ").trim()); if (!m) return null;
+    return {p: m[1].toLowerCase().replace(/\bslides\b/, "slide").replace(/[\s.,·]+$/, ""), a: +m[2], b: +(m[3] || m[2])};
+  }
+  function placeOf(D, L, it, box) {
+    var arts = [].slice.call(box.querySelectorAll("article")), plain = function (x) { return String(x).replace(/\s+/g, " ").trim().toLowerCase(); };
+    var art = it.top ? arts.filter(function (a) { return a.id === "c-" + it.top || a.id === it.top; })[0] : null;
+    if (!art && it.top) {
+      var tp = (L.topics || []).filter(function (t) { return t[0] === it.top; })[0];
+      var same = tp ? arts.filter(function (a) { var t = a.querySelector("h3"); return t && plain(t.textContent) === plain(tp[1]); }) : [];
+      if (same.length === 1) art = same[0];
+    }
+    if (!art) return null;
+    var q = slideRef(it.src), at = null;
+    if (q) {
+      var decks = {}; D.items.forEach(function (x) { if (x.lec === L.id) { var r = slideRef(x.src); if (r) decks[r.p] = 1; } });
+      var one = Object.keys(decks).length === 1 && /slide$/.test(q.p);          // a bare "slide 4" in the notes is trusted only when the lecture has one set of slides
+      at = [].slice.call(art.querySelectorAll(".sref")).filter(function (x) { var r = slideRef(x.textContent); return r && r.a <= q.a && q.a <= r.b && (r.p === q.p || (one && r.p === "slide")); })[0] || null;
+    }
+    return {art: art, at: at};
+  }
+  var LV = null;            // the open lecture view: {el, from, pushed}
+  function shutLecture(byBack) {
+    if (!LV) return; var v = LV; LV = null; pop.hidden = true;
+    if (v.el.parentNode) v.el.parentNode.removeChild(v.el);
+    document.body.classList.remove("reading"); document.removeEventListener("keydown", v.key);
+    if (v.pushed && !byBack) { try { history.back(); } catch (e) {} }
+    if (v.from && document.body.contains(v.from)) { try { v.from.focus({preventScroll: true}); v.from._back = 1; v.from.onblur = function () { this._back = 0; }; } catch (e) {} }
+  }
+  window.addEventListener("popstate", function () { shutLecture(true); });
+  function seeLecture(btn) {
+    var host = btn.closest("[data-aid]"), it = host && ITEMS[host.getAttribute("data-aid")]; if (!it || LV) return;
+    var cid = host.getAttribute("data-cid"), el = document.createElement("div");
+    el.className = "lecv"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "The lecture");
+    el.innerHTML = '<div class="lvtop"><div class="lvbar"><button class="tbtn" id="lvb" type="button">' + (host.classList.contains("rev") ? "Back to the list" : "Back to the question") + '</button><button class="tbtn" id="lva" type="button" hidden></button></div><p class="lvn" id="lvn" role="status"><span>Opening…</span></p></div><div class="lvin"><h1 id="lvh"></h1><div class="learn tw" id="lvl"></div></div>';
+    LV = {el: el, from: btn, key: function (e) { if (e.key === "Escape" && !document.querySelector(".zoom")) shutLecture(); }};
+    document.body.appendChild(el); document.body.classList.add("reading"); pop.hidden = true; document.addEventListener("keydown", LV.key);
+    try { history.pushState({lecture: 1}, ""); LV.pushed = 1; } catch (e) {}       // the phone's own back gesture closes the lecture, not the sitting
+    el.querySelector("#lvb").onclick = function () { shutLecture(); }; el.querySelector("#lvb").focus({preventScroll: true});
+    el.addEventListener("scroll", function () { pop.hidden = true; });
+    var say = function (parts, name) { el.querySelector("#lvn").innerHTML = (name ? '<b class="xw">' + esc(name) + '</b><br>' : "") + parts.map(function (p) { return '<span>' + p + '</span>'; }).join(" "); };
+    course(cid).then(function (D) {
+      if (!LV || LV.el !== el) return;
+      var L = D.lectures.filter(function (l) { return l.id === String(it.lec).split("/").pop(); })[0];
+      if (!L || !L.learn) { say(["The explained notes for this lecture are being written."]); return; }
+      dict(); el.querySelector("#lvh").textContent = L.name;
+      var box = el.querySelector("#lvl"), tb = el.querySelector("#lva"), ar = false, moved = false, target = null;
+      var go = function () { if (!target || moved) return; el.scrollTop += target.getBoundingClientRect().top - el.querySelector(".lvtop").getBoundingClientRect().bottom - 12; };
+      ["touchmove", "wheel", "keydown", "mousedown"].forEach(function (k) { el.addEventListener(k, function () { moved = true; }, {passive: true}); });
+      box.addEventListener("load", go, true);          // pictures above the place arrive late and push it down
+      var put = function (a) {
+        ar = a; box.innerHTML = a ? L.learn_ar : L.learn; fillPics(box); box.classList.toggle("ar", a);
+        if (a) { box.setAttribute("dir", "rtl"); box.setAttribute("lang", "ar-EG"); } else { box.removeAttribute("dir"); box.removeAttribute("lang"); }
+        tb.hidden = !L.learn_ar; tb.textContent = a ? "Back to English" : "اقرا الدرس بالمصري"; if (a) tb.removeAttribute("lang"); else tb.setAttribute("lang", "ar-EG");
+        return placeOf(D, L, it, box);
+      };
+      var show = function (a) {
+        var p = put(a);
+        moved = false; target = p ? (p.at && p.at.closest("p,li,h4,tr,figure")) || p.at || p.art : null;
+        if (p) { (p.at || p.art).classList.add(p.at ? "lvat" : "lvart"); if (p.at && target !== p.at) target.classList.add("lvat-line"); }
+        say([p && p.at ? "The slide is marked below (" + esc(it.src) + ")." : p ? "Your question comes from this part." : "We could not find the exact place, so here is the whole lecture."], L.name);
+        if (target) go(); else el.scrollTop = 0;
+        return p;
+      };
+      tb.onclick = function () { show(!ar); };
+      if (!(S.arLearn && L.learn_ar && show(true))) show(false);       // Egyptian notes first for a reader of them, when they hold the same place
+    }, function () { say(["This course did not load. Check your connection and reload."]); });
+  }
   function verdict(ok, ans) { return '<p class="verdict ' + (ok ? "ok" : "notyet") + '">' + (ok ? "Right." : "Not yet. The answer: " + enSpan(ans)) + '</p>'; }
   // A piece of the exam's own words in its own element, so its Egyptian attaches under it and the app's labels around it can change.
   function enSpan(en, shown) { return '<span data-en="' + esc(en) + '">' + esc(shown == null ? en : shown) + '</span>'; }
@@ -1566,7 +1645,7 @@
   function pickKey(b) { b.focus({preventScroll: true}); b.scrollIntoView({block: "nearest"}); }
   document.addEventListener("keydown", function (e) {
     var card = document.getElementById("card"), t = e.target, up = e.key === "ArrowUp", down = e.key === "ArrowDown", enter = e.key === "Enter";
-    if (!(up || down || enter) || !card || !document.body.classList.contains("sitting") || document.body.classList.contains("zoomed") || e.isComposing || e.altKey || e.shiftKey) return;
+    if (!(up || down || enter) || !card || !document.body.classList.contains("sitting") || document.body.classList.contains("zoomed") || document.body.classList.contains("reading") || e.isComposing || e.altKey || e.shiftKey) return;
     var area = t.tagName === "TEXTAREA" && !t.disabled, field = t.tagName === "INPUT";
     if (enter && !area) setTimeout(function () {      // the next question may be one to type
       var f = document.querySelector("#card #ans"), at = document.activeElement; if (f && !f.disabled && (!at || at === document.body)) f.focus();
@@ -1582,7 +1661,7 @@
     }
     if (e.repeat) return e.preventDefault();             // a held key never answers the next question
     if (choices(card).indexOf(at) >= 0) { e.preventDefault(); return at.click(); }
-    if (!area && at && /^(BUTTON|A|SUMMARY)$/.test(at.tagName) && !at.classList.contains("opt") && at.matches(":focus-visible")) return;      // reached with Tab: it does its own work
+    if (!area && at && /^(BUTTON|A|SUMMARY)$/.test(at.tagName) && !at.classList.contains("opt") && !at._back && at.matches(":focus-visible")) return;      // reached with Tab: it does its own work
     var go = card.querySelector("#nx") || rv || card.querySelector("#turn");
     if (go) { e.preventDefault(); go.click(); }
   });
