@@ -442,7 +442,7 @@
     "Practise": "اتمرّن", "Exam": "امتحان", "My mistakes": "غلطاتي", "All courses": "كل المواد", "All lectures": "كل المحاضرات", "Home": "الرئيسية",
     "Start": "ابدأ", "Continue": "كمّل", "Open": "افتح", "Next": "اللي بعده", "Finish": "خلّص", "Close": "اقفل", "Done": "تمام", "Check": "صحّح", "Save": "احفظ", "Clear": "امسح", "Read": "اقرا",
     "Flag": "علّم عليه", "Flagged": "متعلّم عليه", "Show the choices": "ورّيني الاختيارات", "Show answer": "ورّيني الإجابة", "Show the answer": "ورّيني الإجابة", "Skip": "عدّي",
-    "Answer in your head first.": "جاوب في دماغك الأول.", "Right.": "صح.", "Why": "ليه", "Why not the others": "ليه الباقي لأ", "True": "True · صح", "False": "False · غلط",
+    "Keyboard: ↑ ↓ to choose, Enter to check, Enter again for the next.": "بالكيبورد: ↑ ↓ تختار، Enter تصحّح، وEnter تاني للسؤال اللي بعده.", "Keyboard: ↑ ↓ to choose, Enter to answer.": "بالكيبورد: ↑ ↓ تختار، Enter تجاوب.", "Answer in your head first.": "جاوب في دماغك الأول.", "Right.": "صح.", "Why": "ليه", "Why not the others": "ليه الباقي لأ", "True": "True · صح", "False": "False · غلط",
     "Not yet": "لسه", "I had it": "كنت عارفها", "Try these again": "جرّب دول تاني", "Start the next": "ابدأ اللي بعده", "Hand over": "ادّي الموبايل", "Send them as a link": "ابعتهم لينك",
     "Start with one question": "ابدأ بسؤال واحد", "Carry on": "كمّل", "Still with you": "لسه معاك", "Starting": "في البداية", "Building": "بتبني", "Steady": "ماشي كويس", "Strong": "قوي", "Exam ready": "جاهز للامتحان", "Your year": "سنتك", "Today’s set": "مجموعة النهارده", "Next": "اللي بعده",
     "Pick up where you stopped": "كمّل من مكان ما وقفت", "What you met before, brought back, with a few new ones.": "اللي قابلته قبل كده راجعلك، ومعاه كام سؤال جديد.",
@@ -1109,6 +1109,7 @@
         '<button class="tbtn" id="eg" lang="ar-EG" aria-pressed="' + !!S.eg + '">بالمصري</button></div>' +
         '<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + items.length + '" aria-valuenow="' + i + '"><i style="width:' + Math.round(100 * i / items.length) + '%"></i></div>' +
         (help ? '<p class="hint helpl" data-eg="واقف عند الإنجليزي؟ دوس على «بالمصري» تشوف السؤال ده بالمصري، أو دوس على أي كلمة تشوف معناها.">Stuck on the English? Tap بالمصري for this question in Egyptian, or touch any word for its meaning.</p>' : "") +
+        (i === 0 ? '<p class="hint keys">' + (o.exam ? "Keyboard: ↑ ↓ to choose, Enter to answer." : "Keyboard: ↑ ↓ to choose, Enter to check, Enter again for the next.") + '</p>' : "") +
         (i === 0 && o.name ? '<p class="setname"><b>' + esc(o.name) + '</b>' + (o.say ? ' · <span>' + esc(o.say) + '</span>' : "") + '</p>' : "") + '<div class="q' + (o.exam ? "" : " tw") + '" id="card"></div>';
       var card = document.getElementById("card"), eb = V.querySelector("#eg"), born = Date.now(), tops = [], fired = false;
       V.querySelector("#sx").onclick = out;
@@ -1555,6 +1556,36 @@
       rd.readAsText(f);
     };
   }
+
+  // ----------------------------------------------------------------- keyboard
+  // In a sitting: up and down move between the choices, Enter checks the one chosen, Enter again goes on.
+  function choices(card) {      // what can be chosen now: the open choices, or "Not yet" and "I had it"
+    var a = [].slice.call(card.querySelectorAll(".opt:not(.done):not(.out)"));
+    return a.length ? a : [].slice.call(card.querySelectorAll("#no,#yes"));
+  }
+  function pickKey(b) { b.focus({preventScroll: true}); b.scrollIntoView({block: "nearest"}); }
+  document.addEventListener("keydown", function (e) {
+    var card = document.getElementById("card"), t = e.target, up = e.key === "ArrowUp", down = e.key === "ArrowDown", enter = e.key === "Enter";
+    if (!(up || down || enter) || !card || !document.body.classList.contains("sitting") || document.body.classList.contains("zoomed") || e.isComposing || e.altKey || e.shiftKey) return;
+    var area = t.tagName === "TEXTAREA" && !t.disabled, field = t.tagName === "INPUT";
+    if (enter && !area) setTimeout(function () {      // the next question may be one to type
+      var f = document.querySelector("#card #ans"), at = document.activeElement; if (f && !f.disabled && (!at || at === document.body)) f.focus();
+    }, 0);
+    if (field || (area && !(enter && (e.metaKey || e.ctrlKey)))) return;      // a typed answer has its own Enter; Enter in a long answer is a new line
+    if (!area && (e.metaKey || e.ctrlKey)) return;
+    var at = document.activeElement, rv = card.querySelector("#rv"), list, k;
+    if (up || down) {
+      if (rv) rv.click();
+      list = choices(card); if (!list.length) return;      // nothing to choose: the arrows scroll the page
+      e.preventDefault(); k = list.indexOf(at);
+      return pickKey(list[k < 0 ? (down ? 0 : list.length - 1) : (k + (down ? 1 : list.length - 1)) % list.length]);
+    }
+    if (e.repeat) return e.preventDefault();             // a held key never answers the next question
+    if (choices(card).indexOf(at) >= 0) { e.preventDefault(); return at.click(); }
+    if (!area && at && /^(BUTTON|A|SUMMARY)$/.test(at.tagName) && !at.classList.contains("opt") && at.matches(":focus-visible")) return;      // reached with Tab: it does its own work
+    var go = card.querySelector("#nx") || rv || card.querySelector("#turn");
+    if (go) { e.preventDefault(); go.click(); }
+  });
 
   // ------------------------------------------------------------------- search
   var qi = document.getElementById("q"), timer;
