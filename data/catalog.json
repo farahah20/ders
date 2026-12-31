@@ -61,104 +61,105 @@
   "id": "removable",
   "name": "Removable Prosthodontics",
   "counts": {
-   "mcq": 461,
-   "tf": 376,
+   "mcq": 849,
+   "tf": 450,
    "card": 134,
    "blank": 73,
    "recall": 45,
-   "tf1": 73,
+   "tf1": 117,
    "case": 7
   },
+  "final": 967,
   "lectures": [
    {
     "id": "Ch1",
     "name": "Chapters 1–2: Introduction, terminology and steps of construction",
     "kind": "theory",
-    "n": 91,
+    "n": 127,
     "learn": true
    },
    {
     "id": "Ch2",
     "name": "Chapter 3a: Extra-oral landmarks and maxillary intra-oral landmarks",
     "kind": "theory",
-    "n": 105,
+    "n": 150,
     "learn": true
    },
    {
     "id": "Ch3",
     "name": "Chapter 3b: Mandibular landmarks and limiting structures",
     "kind": "theory",
-    "n": 113,
+    "n": 162,
     "learn": true
    },
    {
     "id": "Ch 4",
     "name": "Chapter 4: Impression trays, Techniques, spacer, boxing",
     "kind": "theory",
-    "n": 144,
+    "n": 168,
     "learn": true
    },
    {
     "id": "Ch 5",
     "name": "Chapter 5: Relief",
     "kind": "theory",
-    "n": 53,
+    "n": 66,
     "learn": true
    },
    {
     "id": "Ch 6",
     "name": "Chapter 6: Post-dam",
     "kind": "theory",
-    "n": 75,
+    "n": 101,
     "learn": true
    },
    {
     "id": "Ch 7",
     "name": "Chapter 7: Face-bow, Articulators",
     "kind": "theory",
-    "n": 109,
+    "n": 145,
     "learn": true
    },
    {
     "id": "Ch 8",
     "name": "Chapter 8: Occlusion blocks",
     "kind": "theory",
-    "n": 84,
+    "n": 106,
     "learn": true
    },
    {
     "id": "MM",
     "name": "Lectures 8 & 9: Mandibular movements",
     "kind": "theory",
-    "n": 66,
+    "n": 130,
     "learn": true
    },
    {
     "id": "JR",
     "name": "Lecture 10: Jaw relationship",
     "kind": "theory",
-    "n": 85,
+    "n": 141,
     "learn": true
    },
    {
     "id": "ST",
     "name": "Lecture 11: Selection of artificial teeth",
     "kind": "theory",
-    "n": 101,
+    "n": 157,
     "learn": true
    },
    {
     "id": "LP",
     "name": "Lecture 13: Waxing up and laboratory procedures",
     "kind": "theory",
-    "n": 90,
+    "n": 125,
     "learn": true
    },
    {
     "id": "RP",
     "name": "Lecture 15: Repair of complete denture",
     "kind": "theory",
-    "n": 53,
+    "n": 97,
     "learn": true
    }
   ]
