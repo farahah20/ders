@@ -475,77 +475,78 @@
   "id": "oralbio",
   "name": "Oral Biology",
   "counts": {
-   "mcq": 747,
+   "mcq": 906,
    "tf": 453,
    "card": 116,
    "pic": 96,
-   "tf1": 168,
+   "tf1": 199,
    "blank": 74,
-   "recall": 61,
+   "recall": 80,
    "case": 7
   },
+  "final": 709,
   "lectures": [
    {
     "id": "E1",
     "name": "Embryology I: germ layers, branchial arches, neural crest",
     "kind": "theory",
-    "n": 100,
+    "n": 104,
     "learn": true
    },
    {
     "id": "E2",
     "name": "Embryology II: face, palate, tongue and their anomalies",
     "kind": "theory",
-    "n": 147,
+    "n": 161,
     "learn": true
    },
    {
     "id": "E3",
     "name": "Embryology III: development and growth of the mandible and maxilla",
     "kind": "theory",
-    "n": 132,
+    "n": 133,
     "learn": true
    },
    {
     "id": "L4",
     "name": "Lecture 4: Origins and dental lamina, Bud and cap stages and more",
     "kind": "theory",
-    "n": 198,
+    "n": 268,
     "learn": true
    },
    {
     "id": "TD2",
     "name": "Tooth development II: root formation and clinical considerations",
     "kind": "theory",
-    "n": 78,
+    "n": 90,
     "learn": true
    },
    {
     "id": "L6",
     "name": "Lecture 6: Enamel properties, Rods and features",
     "kind": "theory",
-    "n": 203,
+    "n": 241,
     "learn": true
    },
    {
     "id": "L7",
     "name": "Lecture 7: Surface, amelogenesis, age",
     "kind": "theory",
-    "n": 98,
+    "n": 108,
     "learn": true
    },
    {
     "id": "DN1",
     "name": "Dentin I: properties and structure",
     "kind": "theory",
-    "n": 132,
+    "n": 138,
     "learn": true
    },
    {
     "id": "DN2",
     "name": "Dentin II: sensitivity, dentinogenesis and age changes",
     "kind": "theory",
-    "n": 128,
+    "n": 134,
     "learn": true
    },
    {
@@ -559,7 +560,7 @@
     "id": "PU",
     "name": "Dental pulp",
     "kind": "theory",
-    "n": 144,
+    "n": 170,
     "learn": true
    },
    {
@@ -573,7 +574,7 @@
     "id": "CM",
     "name": "Cementum",
     "kind": "theory",
-    "n": 152,
+    "n": 174,
     "learn": true
    },
    {
