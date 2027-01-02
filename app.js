@@ -439,7 +439,7 @@
     "The summary of this lecture is being written.": "ملخص المحاضرة دي لسه بيتكتب.", "This course was written from the official course outline and standard textbooks, not from lecture slides. Where your lecture differs, follow your lecture.": "المادة دي مكتوبة من توصيف المقرر الرسمي والمراجع، مش من سلايدات المحاضرات. لو محاضرتك مختلفة، امشي على محاضرتك.", "Practise the whole course": "اتمرّن على المادة كلها",
     "By lecture": "بالمحاضرة", "Final practice": "تدريب الفاينال", "The next questions": "الأسئلة اللي بعدها", "Questions in one go": "كام سؤال في المرة", "Mixed practice": "تدريب مخلوط", "The ones you missed": "اللي غلطت فيهم", "Final paper": "ورقة فاينال", "Sheet by sheet": "شيت شيت", "Start again": "ابدأ من الأول",
     "All the sheets shuffled, new questions first": "كل الشيتات متلخبطة، والأسئلة الجديدة الأول",
-    "Questions from the revision sheets for the final, with the reason for each answer.": "أسئلة شيتات مراجعة الفاينال، ومع كل إجابة سببها.",
+    "Review questions for the final, chapter by chapter, with the reason for each answer.": "أسئلة مراجعة للفاينال، جزء جزء، ومع كل إجابة سببها.",
     "Practise": "اتمرّن", "Exam": "امتحان", "My mistakes": "غلطاتي", "All courses": "كل المواد", "All lectures": "كل المحاضرات", "Home": "الرئيسية",
     "Start": "ابدأ", "Continue": "كمّل", "Open": "افتح", "Next": "اللي بعده", "Finish": "خلّص", "Close": "اقفل", "Done": "تمام", "Check": "صحّح", "Save": "احفظ", "Clear": "امسح", "Read": "اقرا",
     "Flag": "علّم عليه", "Flagged": "متعلّم عليه", "Show the choices": "ورّيني الاختيارات", "Show answer": "ورّيني الإجابة", "Show the answer": "ورّيني الإجابة", "Skip": "عدّي",
@@ -994,7 +994,7 @@
     function missedOnes() { return all.filter(function (it) { return S.fp[it.id] === 0; }); }
     function draw() {
       var done = all.filter(met).length, right = all.filter(function (it) { return S.fp[it.id] === 1; }).length, ms = missedOnes().length;
-      P.innerHTML = sub + '<p class="lead">Questions from the revision sheets for the final, with the reason for each answer.</p>' +
+      P.innerHTML = sub + '<p class="lead">Review questions for the final, chapter by chapter, with the reason for each answer.</p>' +
         '<div class="card fp"><b>' + done + ' of ' + all.length + ' answered</b><br><small>Right ' + right + '. Not yet ' + ms + '.</small><div class="xpbar"><span style="width:' + Math.round(100 * done / all.length) + '%"></span></div></div>' +
         '<h2>Questions in one go</h2><div class="chips">' + [10, 20, 50, 0].map(function (n) { return '<button class="chip" data-n="' + n + '" aria-pressed="' + ((S.fn === undefined ? 20 : S.fn) === n) + '">' + (n || "All") + '</button>'; }).join("") + '</div>' +
         '<div class="list fpl"><button class="row" data-x="mix"><span><b>Mixed practice</b><br><small>All the sheets shuffled, new questions first</small></span><span class="pill">Start</span></button>' +
@@ -1019,7 +1019,7 @@
       return cs.length ? [y.n, '<h2>Year ' + y.n + '</h2><div class="list">' + cs.map(function (c) {
         return '<a class="row" href="#c/' + c.id + '/practise/~final"><span class="mark" style="background:' + style(c.id).c + '">' + esc(style(c.id).k) + '</span><span style="flex:1"><b>' + esc(c.name) + '</b><br><small>' + c.final + ' questions</small></span><span class="pill">Open</span></a>'; }).join("") + '</div>'] : null;
     }).filter(Boolean).sort(function (a, b) { return (b[0] === S.year) - (a[0] === S.year); });
-    V.innerHTML = '<a href="#home" class="pill">Home</a><h1>Final practice</h1><p class="lead">Questions from the revision sheets for the final, with the reason for each answer.</p>' + rows.map(function (r) { return r[1]; }).join("");
+    V.innerHTML = '<a href="#home" class="pill">Home</a><h1>Final practice</h1><p class="lead">Review questions for the final, chapter by chapter, with the reason for each answer.</p>' + rows.map(function (r) { return r[1]; }).join("");
   }
   // Terms: the Egyptian meaning is shown, the English term is typed. Recall is the tested part (Gates 1917); the direction is ours.
   function terms(C, lecs) {

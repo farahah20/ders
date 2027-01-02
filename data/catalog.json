@@ -2424,6 +2424,93 @@
   ]
  },
  {
+  "id": "osurg",
+  "name": "Oral and Maxillofacial Surgery (401)",
+  "counts": {
+   "mcq": 582,
+   "tf": 115,
+   "tf1": 155,
+   "blank": 122,
+   "card": 56,
+   "recall": 57,
+   "case": 29,
+   "pic": 77
+  },
+  "final": 450,
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Trigeminal nerve",
+    "kind": "theory",
+    "n": 125,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Local anaesthetic armamentarium: syringe, needle and cartridge",
+    "kind": "theory",
+    "n": 134,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Local anaesthesia: types and basic injection technique",
+    "kind": "theory",
+    "n": 128,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Maxillary anaesthetic techniques",
+    "kind": "theory",
+    "n": 122,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Pharmacology of local anaesthetic drugs",
+    "kind": "theory",
+    "n": 133,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Vasoconstrictors",
+    "kind": "theory",
+    "n": 130,
+    "learn": true
+   },
+   {
+    "id": "L7",
+    "name": "Local complications of local anaesthesia",
+    "kind": "theory",
+    "n": 129,
+    "learn": true
+   },
+   {
+    "id": "L8",
+    "name": "Systemic complications of local anaesthesia",
+    "kind": "theory",
+    "n": 124,
+    "learn": true
+   },
+   {
+    "id": "L9",
+    "name": "Mandibular anaesthetic techniques (extra)",
+    "kind": "theory",
+    "n": 81,
+    "learn": true
+   },
+   {
+    "id": "L10",
+    "name": "Anxiety control and medically compromised patients (extra)",
+    "kind": "theory",
+    "n": 87,
+    "learn": true
+   }
+  ]
+ },
+ {
   "id": "pharm",
   "name": "Pharmacology",
   "counts": {
