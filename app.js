@@ -26,7 +26,26 @@
   // The hosted edition keeps pictures in small packs (data/pk/<course>-<n>.json = {path: dataURI}); c.pk maps
   // each picture path to its pack number. A picture is filled in when it first appears on the page.
   var BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==", PACKS = {};
-  function pack(cid, n) { var k = cid + "-" + n; return PACKS[k] || (PACKS[k] = getJSON("data/pk/" + k + ".json").catch(function () { delete PACKS[k]; return {}; })); }
+  // A weak connection drops downloads: each pack is tried four times, then its pictures offer a button to try again.
+  function pack(cid, n) {
+    var k = cid + "-" + n;
+    function go(t) {
+      return getJSON("data/pk/" + k + ".json").catch(function (e) {
+        if (t >= 3) throw e;
+        return new Promise(function (ok) { setTimeout(ok, [800, 2500, 6000][t]); }).then(function () { return go(t + 1); });
+      });
+    }
+    return PACKS[k] || (PACKS[k] = go(0).catch(function () { delete PACKS[k]; return null; }));
+  }
+  function picFail(im) {
+    im._pk = null; im.classList.remove("picw"); im.classList.add("picx");
+    if (im._rb || !im.parentNode) return;
+    var b = document.createElement("button"); b.type = "button"; b.className = "tbtn picb"; b.textContent = "Picture did not load. Tap to try again";
+    b.onclick = function (e) { e.stopPropagation(); retryPics(); };
+    im._rb = b; im.parentNode.insertBefore(b, im.nextSibling); uiFill();
+  }
+  function retryPics() { [].forEach.call(document.querySelectorAll("img.picx"), fillPics); }
+  window.addEventListener("online", retryPics);
   function fillPics(root) {
     if (!root || !root.querySelectorAll) return;
     var list = [].slice.call(root.querySelectorAll("img"));
@@ -36,7 +55,13 @@
       if (p.indexOf("img/") !== 0 || im._pk === p) return;
       var c = DATA[p.split("/")[1]]; if (!c || !c.pk || c.pk[p] == null) return;
       im._pk = p; im.setAttribute("data-pk", p); im.setAttribute("src", BLANK);
-      pack(c.id, c.pk[p]).then(function (m) { if (m[p] && im._pk === p) im.setAttribute("src", m[p]); });
+      im.classList.remove("picx"); im.classList.add("picw");
+      if (im._rb) { im._rb.remove(); im._rb = null; }
+      pack(c.id, c.pk[p]).then(function (m) {
+        if (im._pk !== p) return;
+        if (!m || !m[p]) return picFail(im);
+        im.classList.remove("picw"); im.setAttribute("src", m[p]);
+      });
     });
   }
   if (window.MutationObserver) new MutationObserver(function (ms) {
@@ -334,7 +359,7 @@
     else copy();
   }
   document.addEventListener("click", function (e) {
-    if (e.target.tagName === "IMG" && e.target.closest && e.target.closest(".q,.rev,.learn") && !e.target.closest(".zoom")) { zoom(e.target); return; }
+    if (e.target.tagName === "IMG" && !e.target.classList.contains("picw") && !e.target.classList.contains("picx") && e.target.closest && e.target.closest(".q,.rev,.learn") && !e.target.closest(".zoom")) { zoom(e.target); return; }
     var lb = e.target.closest && e.target.closest(".seel"); if (lb) { seeLecture(lb); return; }
     var rb = e.target.closest && e.target.closest(".rep"); if (rb) { report(rb); return; }
     var sb = e.target.closest && e.target.closest(".say");
@@ -448,7 +473,7 @@
     "Not yet": "لسه", "I had it": "كنت عارفها", "Try these again": "جرّب دول تاني", "Start the next": "ابدأ اللي بعده", "Hand over": "ادّي الموبايل", "Send them as a link": "ابعتهم لينك",
     "Start with one question": "ابدأ بسؤال واحد", "Carry on": "كمّل", "Still with you": "لسه معاك", "Starting": "في البداية", "Building": "بتبني", "Steady": "ماشي كويس", "Strong": "قوي", "Exam ready": "جاهز للامتحان", "Your year": "سنتك", "Today’s set": "مجموعة النهارده", "Next": "اللي بعده",
     "Pick up where you stopped": "كمّل من مكان ما وقفت", "What you met before, brought back, with a few new ones.": "اللي قابلته قبل كده راجعلك، ومعاه كام سؤال جديد.",
-    "Ten more from this lecture": "عشرة كمان من المحاضرة دي", "Practise this lecture": "اتمرّن على المحاضرة دي", "The notes": "الشرح", "Before you read: can you answer this?": "قبل ما تقرا: تعرف تجاوب ده؟",
+    "Ten more from this lecture": "عشرة كمان من المحاضرة دي", "Picture did not load. Tap to try again": "الصورة ما حمّلتش. دوس عشان تجرب تاني", "Practise this lecture": "اتمرّن على المحاضرة دي", "The notes": "الشرح", "Before you read: can you answer this?": "قبل ما تقرا: تعرف تجاوب ده؟",
     "Touch any English word for its meaning and to hear it.": "دوس على أي كلمة إنجليزي تشوف معناها وتسمعها.", "Choose a set yourself": "اختار مجموعة بنفسك", "Lectures": "المحاضرات", "Practical": "العملي", "Question type": "نوع السؤال",
     "Everything": "كله", "Multiple choice": "اختيار من متعدد", "True or false": "صح ولا غلط", "True or false (exam style)": "صح ولا غلط (زي الامتحان)", "Fill the blank": "كمّل الناقص", "Pictures": "صور", "Write it out": "اكتبها", "Cards": "كروت", "Cases": "حالات", "Terms: type the English": "مصطلحات: اكتبها بالإنجليزي", "All": "الكل",
     "Every answer": "كل الإجابات", "What to read again": "ترجع تقرا إيه", "Quiz a friend": "اسأل صاحبك", "Theory paper": "ورقة النظري", "Practical paper": "ورقة العملي",

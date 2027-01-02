@@ -282,3 +282,9 @@ body.reading{overflow:hidden}
 body.eg .lvn{direction:rtl;text-align:right}
 .lvart{scroll-margin-top:90px}
 .repl.two{display:flex;flex-wrap:wrap;gap:4px 20px}
+
+/* A picture on its way shows its place; one that failed gives way to its button. */
+img.picw{display:block;width:100%;min-height:180px;background:var(--sunk);cursor:default}
+@media (prefers-reduced-motion:no-preference){img.picw{animation:picw 1.4s ease-in-out infinite alternate}@keyframes picw{to{opacity:.55}}}
+img.picx{display:none!important}
+.picb{display:block;margin:16px auto}
