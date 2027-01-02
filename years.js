@@ -106,7 +106,8 @@ window.COURSE_STYLE = {
   ortho:     {c: "#1F7A6C", k: "Or"},
   orad4:     {c: "#4A4F8C", k: "Rd"},
   removable4: {c: "#8A4B6E", k: "Rp"},
-  osurg:     {c: "#A23B2E", k: "Os"}
+  osurg:     {c: "#A23B2E", k: "Os"},
+  operative4: {c: "#2C6E63", k: "Op"}
 };
 // No exam countdown on the public hub: it serves every year. Add [course id, ISO date, time] rows to bring it back.
 window.FINALS = [];

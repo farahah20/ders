@@ -2168,6 +2168,65 @@
   ]
  },
  {
+  "id": "operative4",
+  "name": "Operative Dentistry (401)",
+  "counts": {
+   "mcq": 385,
+   "tf": 80,
+   "tf1": 103,
+   "blank": 82,
+   "card": 41,
+   "recall": 37,
+   "case": 18,
+   "pic": 53
+  },
+  "final": 298,
+  "lectures": [
+   {
+    "id": "L1",
+    "name": "Patient assessment, examination and treatment planning",
+    "kind": "theory",
+    "n": 135,
+    "learn": true
+   },
+   {
+    "id": "L2",
+    "name": "Moisture control",
+    "kind": "theory",
+    "n": 135,
+    "learn": true
+   },
+   {
+    "id": "L3",
+    "name": "Bonding to tooth tissues",
+    "kind": "theory",
+    "n": 133,
+    "learn": true
+   },
+   {
+    "id": "L4",
+    "name": "Occlusion in restorative dentistry",
+    "kind": "theory",
+    "n": 130,
+    "learn": true
+   },
+   {
+    "id": "L5",
+    "name": "Recent advances I: prevention and cavity preparation",
+    "kind": "theory",
+    "n": 137,
+    "learn": true
+   },
+   {
+    "id": "L6",
+    "name": "Recent advances II: composites and regeneration",
+    "kind": "theory",
+    "n": 129,
+    "learn": true
+   }
+  ]
+ },
+ {
   "id": "orad",
   "name": "Oral and Maxillofacial Radiology",
   "counts": {

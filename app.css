@@ -288,3 +288,5 @@ img.picw{display:block;width:100%;min-height:180px;background:var(--sunk);cursor
 @media (prefers-reduced-motion:no-preference){img.picw{animation:picw 1.4s ease-in-out infinite alternate}@keyframes picw{to{opacity:.55}}}
 img.picx{display:none!important}
 .picb{display:block;margin:16px auto}
+
+.learn .cred,.cred{display:block;font-size:12px;color:var(--ink2);margin-top:4px}
